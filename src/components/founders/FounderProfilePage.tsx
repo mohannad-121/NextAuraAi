@@ -13,8 +13,8 @@ import {
   Mail,
   MapPin,
 } from "lucide-react";
-import { SiteHeader } from "@/components/site/SiteHeader";
-import { SiteFooter } from "@/components/site/SiteFooter";
+import { Nav } from "@/components/landing/Nav";
+import { ProjectPageTail } from "@/components/landing/ProjectPageTail";
 import { socialBrandClassName } from "@/components/landing/socialBrandStyles";
 import { founderProfiles, founderUi, type FounderId } from "@/features/founders/founderProfiles";
 import { useLanguage } from "@/i18n/translations";
@@ -39,13 +39,13 @@ export function FounderProfilePage({ founderId }: { founderId: FounderId }) {
 
   return (
     <div
-      className="founder-profile theme-ink min-h-screen overflow-x-clip text-white"
+      className="founder-profile min-h-screen overflow-x-clip text-white"
       data-founder={founderId}
       dir={dir}
     >
-      <SiteHeader internalPage onStartProject={() => navigate({ to: "/start-project" })} />
+      <Nav internalPage onStartProject={() => navigate({ to: "/start-project" })} />
 
-      <main id="main" className="founder-main pt-10 sm:pt-14">
+      <main className="founder-main pt-28 sm:pt-32">
         <section className="founder-hero relative">
           <div className="homepage-container founder-hero-grid grid gap-8 py-10 sm:py-14 lg:grid-cols-[minmax(0,0.96fr)_minmax(20rem,0.8fr)] lg:items-center lg:gap-14 lg:py-20">
             <div className="order-2 lg:order-1">
@@ -57,7 +57,9 @@ export function FounderProfilePage({ founderId }: { founderId: FounderId }) {
                 <ArrowLeft className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
                 {copy.backToFounders}
               </Link>
-              <p className="founder-eyebrow mt-8 text-sm font-medium">{copy.profile}</p>
+              <p className="founder-eyebrow mt-8 font-mono text-xs font-semibold tracking-[0.22em]">
+                {copy.profile}
+              </p>
               <h1 className="founder-name mt-4 max-w-3xl text-4xl font-semibold tracking-[-0.045em] sm:text-5xl lg:text-6xl">
                 {profile.displayName}
               </h1>
@@ -113,7 +115,9 @@ export function FounderProfilePage({ founderId }: { founderId: FounderId }) {
           </article>
 
           <aside className="founder-card founder-capabilities-card h-full rounded-3xl p-6 sm:p-8">
-            <h2 className="founder-eyebrow text-sm font-medium">{copy.capabilities}</h2>
+            <h2 className="founder-eyebrow font-mono text-xs font-semibold tracking-[0.18em]">
+              {copy.capabilities}
+            </h2>
             <div className="mt-5 flex flex-wrap gap-2">
               {profile.capabilities.map((capability) => (
                 <Tag key={capability}>{capability}</Tag>
@@ -306,7 +310,9 @@ export function FounderProfilePage({ founderId }: { founderId: FounderId }) {
 
         <section className="founder-vision-section">
           <div className="homepage-container">
-            <p className="founder-eyebrow text-sm font-medium">NEXAURA AI</p>
+            <p className="founder-eyebrow font-mono text-xs font-semibold tracking-[0.22em]">
+              NEXAURA AI
+            </p>
             <h2>{profile.currentRole.title[language]}</h2>
             <div aria-label={copy.capabilities}>
               {profile.capabilities.map((capability, index) => (
@@ -322,7 +328,9 @@ export function FounderProfilePage({ founderId }: { founderId: FounderId }) {
         <section className="founder-connect-section">
           <div className="homepage-container flex flex-col items-start justify-between gap-6 py-14 sm:flex-row sm:items-center sm:py-16">
             <div>
-              <p className="text-sm font-medium text-cyan-200">NEXAURA AI</p>
+              <p className="font-mono text-xs font-semibold tracking-[0.2em] text-cyan-200">
+                NEXAURA AI
+              </p>
               <h2 className="mt-3 text-2xl font-semibold text-white">{copy.connect}</h2>
             </div>
             <button
@@ -336,7 +344,7 @@ export function FounderProfilePage({ founderId }: { founderId: FounderId }) {
           </div>
         </section>
       </main>
-      <SiteFooter internalPage onStartProject={() => navigate({ to: "/start-project" })} />
+      <ProjectPageTail />
     </div>
   );
 }
@@ -404,7 +412,7 @@ function FounderSnapshot({
 
 function SectionTitle({ title, icon: Icon }: { title: string; icon?: typeof BriefcaseBusiness }) {
   return (
-    <div className="flex items-center gap-2 text-sm font-medium text-cyan-200">
+    <div className="flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.18em] text-cyan-200">
       {Icon ? <Icon className="h-4 w-4" aria-hidden="true" /> : null}
       {title}
     </div>
