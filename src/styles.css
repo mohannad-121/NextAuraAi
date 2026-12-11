@@ -1,6 +1,49 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import "@fontsource-variable/space-grotesk/wght.css";
+@import "@fontsource-variable/inter/wght.css";
+
+/* Metric-matched fallbacks: while the real fonts load, text already breaks on
+   the same lines, so the hero never jumps when they swap in (no CLS). Separate
+   regular and bold faces so the browser never synthesises a narrower fake bold.
+   size-adjust = measured width ratio of the real font to Arial at that weight. */
+@font-face {
+  font-family: "Space Grotesk Fallback";
+  src: local("Arial"), local("ArialMT"), local("Helvetica"), local("Roboto");
+  font-weight: 100 549;
+  size-adjust: 110%;
+  ascent-override: 89%;
+  descent-override: 26%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Space Grotesk Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Helvetica Bold"), local("Roboto Bold");
+  font-weight: 550 900;
+  size-adjust: 101.5%;
+  ascent-override: 96.5%;
+  descent-override: 28.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial"), local("ArialMT"), local("Helvetica"), local("Roboto");
+  font-weight: 100 549;
+  size-adjust: 106.6%;
+  ascent-override: 91%;
+  descent-override: 22.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Helvetica Bold"), local("Roboto Bold");
+  font-weight: 550 900;
+  size-adjust: 100.7%;
+  ascent-override: 96.3%;
+  descent-override: 23.8%;
+  line-gap-override: 0%;
+}
 
 @custom-variant dark (&:is(.dark *));
 
@@ -30,8 +73,8 @@
   --color-ring: var(--ring);
   --color-cyan: var(--cyan);
   --color-electric: var(--electric);
-  --font-display: "Space Grotesk", "Inter", sans-serif;
-  --font-sans: "Inter", sans-serif;
+  --font-display: "Space Grotesk Variable", "Space Grotesk Fallback", sans-serif;
+  --font-sans: "Inter Variable", "Inter Fallback", sans-serif;
   --font-arabic: "Noto Sans Arabic", sans-serif;
 }
 

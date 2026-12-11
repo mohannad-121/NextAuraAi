@@ -4,7 +4,7 @@
   --con-card: #f3f3f3;
   --con-line: #e4e4e5;
   color: var(--con-ink);
-  font-family: Inter, Arial, sans-serif;
+  font-family: var(--font-sans);
 }
 .nextaura-editorial .nextaura-organic-field {
   background: radial-gradient(ellipse at 50% 48%, #919194 0%, #a5a5a7 70%, #a8a8aa 100%);
@@ -84,7 +84,7 @@
   flex-direction: column;
   align-items: center;
   pointer-events: none;
-  font-family: Inter, Arial, sans-serif;
+  font-family: var(--font-sans);
 }
 .con-nav-pill {
   pointer-events: auto;
