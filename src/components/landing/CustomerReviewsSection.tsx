@@ -12,6 +12,7 @@ import {
   Star,
   User,
 } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
 import { FormEvent, KeyboardEvent, useCallback, useEffect, useRef, useState } from "react";
 import type {
   CustomerReview,
@@ -20,9 +21,8 @@ import type {
   ReviewSubmissionResponse,
 } from "@/features/reviews/types";
 import { containsInappropriateLanguage } from "@/features/reviews/contentModeration";
-import { reviewsCopy } from "@/i18n/reviewsCopy";
+import { homepageContent } from "@/i18n/homepageContent";
 import { useLanguage } from "@/i18n/translations";
-import { siteCopy } from "@/i18n/siteCopy";
 import { getAnonymousVisitorId } from "@/lib/anonymousVisitor";
 import { getSupabaseClient, logSupabaseError } from "@/lib/supabase";
 import "./customer-reviews.css";
@@ -222,11 +222,10 @@ function requestInitialReviews(force = false) {
   return initialReviewRequest!;
 }
 
-const MIN_PUBLIC_REVIEWS = 3;
-
 export function CustomerReviewsSection() {
   const { language, dir } = useLanguage();
-  const copy = reviewsCopy[language];
+  const copy = homepageContent[language].reviews;
+  const reduceMotion = useReducedMotion();
   const [reviews, setReviews] = useState<CustomerReview[]>([]);
   const [totalCount, setTotalCount] = useState(0);
   const [averageRating, setAverageRating] = useState(0);
@@ -249,7 +248,6 @@ export function CustomerReviewsSection() {
   const lastSubmission = useRef<{ fingerprint: string; timestamp: number } | null>(null);
   const [sortBy, setSortBy] = useState<SortOption>("newest");
   const [starFilter, setStarFilter] = useState<number | null>(null);
-  const [formOpen, setFormOpen] = useState(false);
 
   const starCounts = reviews.reduce<Record<number, number>>((acc, rev) => {
     acc[rev.rating] = (acc[rev.rating] || 0) + 1;
@@ -432,196 +430,22 @@ export function CustomerReviewsSection() {
     ? formatCopy(copy.reviewCount, { count: new Intl.NumberFormat(locale).format(totalCount) })
     : copy.noRatings;
 
-  const formElement = (
-    <form className="customer-review-form" onSubmit={submitReview} noValidate>
-      <div className="customer-review-panel-heading">
-        <span className="customer-review-panel-icon" aria-hidden="true">
-          <MessageSquareText />
-        </span>
-        <span>
-          <h3>{copy.formTitle}</h3>
-          <p>{copy.formIntro}</p>
-        </span>
-      </div>
-
-      <div className="customer-review-field">
-        <label htmlFor="customer-review-name">
-          {copy.nameLabel} <small>{copy.optional}</small>
-        </label>
-        <input
-          id="customer-review-name"
-          value={displayName}
-          maxLength={80}
-          autoComplete="name"
-          placeholder={copy.namePlaceholder}
-          aria-invalid={Boolean(nameError)}
-          aria-describedby={nameError ? "customer-review-name-error" : undefined}
-          onChange={(event) => {
-            setDisplayName(event.target.value);
-            setNameError(
-              containsInappropriateLanguage(event.target.value) ? copy.inappropriateLanguage : "",
-            );
-            resetFeedback();
-          }}
-        />
-        {nameError ? (
-          <p id="customer-review-name-error" className="customer-review-field-error" role="alert">
-            <AlertCircle aria-hidden="true" /> {nameError}
-          </p>
-        ) : null}
-      </div>
-
-      <fieldset className="customer-review-rating-field">
-        <legend>{copy.ratingLabel}</legend>
-        <div className="customer-review-star-input" onPointerLeave={() => setPreviewRating(0)}>
-          {STAR_VALUES.map((value) => (
-            <label
-              key={value}
-              htmlFor={`customer-review-rating-${value}`}
-              data-active={value <= activeRating}
-              onPointerEnter={(event) => {
-                if (event.pointerType === "mouse") setPreviewRating(value);
-              }}
-            >
-              <input
-                id={`customer-review-rating-${value}`}
-                type="radio"
-                name="customer-review-rating"
-                value={value}
-                checked={rating === value}
-                aria-label={formatCopy(copy.starLabel, { rating: value })}
-                aria-invalid={Boolean(ratingError)}
-                onChange={() => selectRating(value)}
-                onKeyDown={(event) => handleRatingKeyDown(event, value)}
-              />
-              <Star aria-hidden="true" />
-            </label>
-          ))}
-          <span className="customer-review-rating-value" aria-live="polite">
-            {rating ? formatCopy(copy.ratingSelected, { rating }) : ""}
-          </span>
-        </div>
-        {ratingError ? (
-          <p className="customer-review-field-error" role="alert">
-            <AlertCircle aria-hidden="true" /> {ratingError}
-          </p>
-        ) : null}
-      </fieldset>
-
-      <div className="customer-review-field">
-        <label htmlFor="customer-review-comment">{copy.commentLabel}</label>
-        <textarea
-          id="customer-review-comment"
-          rows={5}
-          required
-          minLength={5}
-          maxLength={MAX_COMMENT_LENGTH}
-          value={comment}
-          placeholder={copy.commentPlaceholder}
-          aria-invalid={Boolean(commentError)}
-          aria-describedby="customer-review-comment-counter"
-          onChange={(event) => {
-            setComment(event.target.value);
-            setCommentError(
-              containsInappropriateLanguage(event.target.value) ? copy.inappropriateLanguage : "",
-            );
-            resetFeedback();
-          }}
-        />
-        <span
-          id="customer-review-comment-counter"
-          className="customer-review-character-count"
-          data-near-limit={comment.length >= MAX_COMMENT_LENGTH * 0.9}
-        >
-          {formatCopy(copy.characterCounter, {
-            count: comment.length,
-            max: MAX_COMMENT_LENGTH,
-          })}
-        </span>
-        {commentError ? (
-          <p className="customer-review-field-error" role="alert">
-            <AlertCircle aria-hidden="true" /> {commentError}
-          </p>
-        ) : null}
-      </div>
-
-      <div className="customer-review-honeypot" aria-hidden="true">
-        <label htmlFor="customer-review-website">Website</label>
-        <input
-          id="customer-review-website"
-          value={website}
-          tabIndex={-1}
-          autoComplete="off"
-          onChange={(event) => setWebsite(event.target.value)}
-        />
-      </div>
-
-      <button
-        type="submit"
-        className="customer-review-submit"
-        disabled={submissionState === "submitting"}
-      >
-        {submissionState === "submitting" ? (
-          <LoaderCircle className="customer-review-spinner" aria-hidden="true" />
-        ) : (
-          <Send aria-hidden="true" />
-        )}
-        {submissionState === "submitting" ? copy.submitting : copy.submit}
-      </button>
-
-      <div
-        className="customer-review-submission-message"
-        data-state={submissionState}
-        role={submissionState === "error" ? "alert" : "status"}
-        aria-live="polite"
-      >
-        {submissionMessage ? (
-          <>
-            {submissionState === "success" ? (
-              <CheckCircle2 aria-hidden="true" />
-            ) : submissionState === "error" ? (
-              <AlertCircle aria-hidden="true" />
-            ) : null}
-            <span>{submissionMessage}</span>
-          </>
-        ) : null}
-      </div>
-    </form>
-  );
-
-  // Social proof only counts when there is some. Until MIN_PUBLIC_REVIEWS approved reviews
-  // exist, the summary and list stay hidden and only a quiet way to leave a review is shown.
-  const showPublicReviews = !loading && !loadError && totalCount >= MIN_PUBLIC_REVIEWS;
-
-  if (!showPublicReviews) {
-    const prompt = siteCopy[language].reviews;
-    return (
-      <section
-        className="reviews-prompt"
-        id="reviews"
-        dir={dir}
-        aria-labelledby="reviews-prompt-title"
-      >
-        <h2 id="reviews-prompt-title">{prompt.prompt}</h2>
-        <p>{prompt.promptBody}</p>
-        <button
-          type="button"
-          className="btn btn-line"
-          aria-expanded={formOpen}
-          aria-controls="reviews-prompt-form"
-          onClick={() => setFormOpen((value) => !value)}
-        >
-          {formOpen ? prompt.close : prompt.open}
-        </button>
-        {formOpen ? <div id="reviews-prompt-form">{formElement}</div> : null}
-      </section>
-    );
-  }
-
   return (
-    <section className="customer-reviews-section relative" id="reviews" dir={dir}>
+    <section className="customer-reviews-section relative" dir={dir}>
+      <div
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_50%_40%,rgb(124_58_237_/_0.15),transparent_60%)]"
+        aria-hidden="true"
+      />
+
       <div className="homepage-container customer-reviews-container">
-        <header className="customer-reviews-intro">
+        <motion.header
+          className="customer-reviews-intro"
+          initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.45 }}
+          transition={{ duration: reduceMotion ? 0 : 0.42, ease: "easeOut" }}
+        >
+          <div className="section-eyebrow">{copy.eyebrow}</div>
           <h2>{copy.title}</h2>
           <p>{copy.body}</p>
           <div className="customer-reviews-summary" aria-live="polite">
@@ -640,10 +464,180 @@ export function CustomerReviewsSection() {
             </span>
             <span className="customer-reviews-summary-count">{summaryLabel}</span>
           </div>
-        </header>
+        </motion.header>
 
-        <div className="customer-reviews-workspace">
-          {formElement}
+        <motion.div
+          className="customer-reviews-workspace"
+          initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.18 }}
+          transition={{ duration: reduceMotion ? 0 : 0.46, delay: reduceMotion ? 0 : 0.05 }}
+        >
+          <form className="customer-review-form" onSubmit={submitReview} noValidate>
+            <div className="customer-review-panel-heading">
+              <span className="customer-review-panel-icon" aria-hidden="true">
+                <MessageSquareText />
+              </span>
+              <span>
+                <h3>{copy.formTitle}</h3>
+                <p>{copy.formIntro}</p>
+              </span>
+            </div>
+
+            <div className="customer-review-field">
+              <label htmlFor="customer-review-name">
+                {copy.nameLabel} <small>{copy.optional}</small>
+              </label>
+              <input
+                id="customer-review-name"
+                value={displayName}
+                maxLength={80}
+                autoComplete="name"
+                placeholder={copy.namePlaceholder}
+                aria-invalid={Boolean(nameError)}
+                aria-describedby={nameError ? "customer-review-name-error" : undefined}
+                onChange={(event) => {
+                  setDisplayName(event.target.value);
+                  setNameError(
+                    containsInappropriateLanguage(event.target.value)
+                      ? copy.inappropriateLanguage
+                      : "",
+                  );
+                  resetFeedback();
+                }}
+              />
+              {nameError ? (
+                <p
+                  id="customer-review-name-error"
+                  className="customer-review-field-error"
+                  role="alert"
+                >
+                  <AlertCircle aria-hidden="true" /> {nameError}
+                </p>
+              ) : null}
+            </div>
+
+            <fieldset className="customer-review-rating-field">
+              <legend>{copy.ratingLabel}</legend>
+              <div
+                className="customer-review-star-input"
+                onPointerLeave={() => setPreviewRating(0)}
+              >
+                {STAR_VALUES.map((value) => (
+                  <label
+                    key={value}
+                    htmlFor={`customer-review-rating-${value}`}
+                    data-active={value <= activeRating}
+                    onPointerEnter={(event) => {
+                      if (event.pointerType === "mouse") setPreviewRating(value);
+                    }}
+                  >
+                    <input
+                      id={`customer-review-rating-${value}`}
+                      type="radio"
+                      name="customer-review-rating"
+                      value={value}
+                      checked={rating === value}
+                      aria-label={formatCopy(copy.starLabel, { rating: value })}
+                      aria-invalid={Boolean(ratingError)}
+                      onChange={() => selectRating(value)}
+                      onKeyDown={(event) => handleRatingKeyDown(event, value)}
+                    />
+                    <Star aria-hidden="true" />
+                  </label>
+                ))}
+                <span className="customer-review-rating-value" aria-live="polite">
+                  {rating ? formatCopy(copy.ratingSelected, { rating }) : ""}
+                </span>
+              </div>
+              {ratingError ? (
+                <p className="customer-review-field-error" role="alert">
+                  <AlertCircle aria-hidden="true" /> {ratingError}
+                </p>
+              ) : null}
+            </fieldset>
+
+            <div className="customer-review-field">
+              <label htmlFor="customer-review-comment">{copy.commentLabel}</label>
+              <textarea
+                id="customer-review-comment"
+                rows={5}
+                required
+                minLength={5}
+                maxLength={MAX_COMMENT_LENGTH}
+                value={comment}
+                placeholder={copy.commentPlaceholder}
+                aria-invalid={Boolean(commentError)}
+                aria-describedby="customer-review-comment-counter"
+                onChange={(event) => {
+                  setComment(event.target.value);
+                  setCommentError(
+                    containsInappropriateLanguage(event.target.value)
+                      ? copy.inappropriateLanguage
+                      : "",
+                  );
+                  resetFeedback();
+                }}
+              />
+              <span
+                id="customer-review-comment-counter"
+                className="customer-review-character-count"
+                data-near-limit={comment.length >= MAX_COMMENT_LENGTH * 0.9}
+              >
+                {formatCopy(copy.characterCounter, {
+                  count: comment.length,
+                  max: MAX_COMMENT_LENGTH,
+                })}
+              </span>
+              {commentError ? (
+                <p className="customer-review-field-error" role="alert">
+                  <AlertCircle aria-hidden="true" /> {commentError}
+                </p>
+              ) : null}
+            </div>
+
+            <div className="customer-review-honeypot" aria-hidden="true">
+              <label htmlFor="customer-review-website">Website</label>
+              <input
+                id="customer-review-website"
+                value={website}
+                tabIndex={-1}
+                autoComplete="off"
+                onChange={(event) => setWebsite(event.target.value)}
+              />
+            </div>
+
+            <button
+              type="submit"
+              className="customer-review-submit"
+              disabled={submissionState === "submitting"}
+            >
+              {submissionState === "submitting" ? (
+                <LoaderCircle className="customer-review-spinner" aria-hidden="true" />
+              ) : (
+                <Send aria-hidden="true" />
+              )}
+              {submissionState === "submitting" ? copy.submitting : copy.submit}
+            </button>
+
+            <div
+              className="customer-review-submission-message"
+              data-state={submissionState}
+              role={submissionState === "error" ? "alert" : "status"}
+              aria-live="polite"
+            >
+              {submissionMessage ? (
+                <>
+                  {submissionState === "success" ? (
+                    <CheckCircle2 aria-hidden="true" />
+                  ) : submissionState === "error" ? (
+                    <AlertCircle aria-hidden="true" />
+                  ) : null}
+                  <span>{submissionMessage}</span>
+                </>
+              ) : null}
+            </div>
+          </form>
 
           <section
             className="customer-review-list-panel"
@@ -794,7 +788,7 @@ export function CustomerReviewsSection() {
               ) : null}
             </div>
           </section>
-        </div>
+        </motion.div>
       </div>
     </section>
   );
@@ -812,7 +806,7 @@ function ReviewCard({
   anonymous: string;
   outOfFive: string;
   locale: string;
-  copy: (typeof reviewsCopy)["en"];
+  copy: (typeof homepageContent)["en"]["reviews"];
   onReplySubmitted: (reply: CustomerReviewReply) => void;
 }) {
   const [showReplies, setShowReplies] = useState(false);
@@ -926,7 +920,7 @@ function ReplyComposer({
   onReplySubmitted,
 }: {
   reviewId: string;
-  copy: (typeof reviewsCopy)["en"];
+  copy: (typeof homepageContent)["en"]["reviews"];
   onReplySubmitted: (reply: CustomerReviewReply) => void;
 }) {
   const [expanded, setExpanded] = useState(false);
