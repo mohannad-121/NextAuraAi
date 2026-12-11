@@ -37,7 +37,7 @@ const en = {
     visitors: "website visitors",
     visitorsRetry: "Retry visitor count",
     visitorsUnavailable: "Visitor count unavailable",
-    trust: "Based in Jordan • Serving Jordan, UAE and beyond",
+    trust: "Based in Amman · Serving Jordan & the UAE",
     scroll: "Explore",
   },
   underground: {
@@ -516,7 +516,7 @@ const ar: Widen<typeof en> = {
     visitors: "زوار الموقع",
     visitorsRetry: "إعادة محاولة تحميل عدد الزوار",
     visitorsUnavailable: "عدد الزوار غير متاح حالياً",
-    trust: "من الأردن • نخدم الأردن والإمارات وما بعدهما",
+    trust: "مقرّنا في عمّان · نخدم الأردن والإمارات",
     scroll: "استكشف",
   },
   underground: {
@@ -919,7 +919,7 @@ const es: Widen<typeof en> = {
     visitors: "visitantes del sitio",
     visitorsRetry: "Reintentar el conteo de visitantes",
     visitorsUnavailable: "Conteo de visitantes no disponible",
-    trust: "Desde Jordania • Para Jordania, EAU y más allá",
+    trust: "Desde Ammán · Para Jordania y los EAU",
     scroll: "Explorar",
   },
   underground: {
