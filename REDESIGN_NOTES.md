@@ -142,11 +142,11 @@ Screenshots: `docs/redesign/before-*.jpg` (full page at 375/768/1280/1440, per-s
 
 | | Before | After |
 | --- | --- | --- |
-| CSS lines (all stylesheets) | 16,044 | ~6,250 |
+| CSS lines (all stylesheets) | 16,044 | 6,249 |
 | `public/` | ~234 MB | 2 MB |
 | Animation/3D deps | gsap, animejs, framer-motion, lenis, three | framer-motion |
 | Font requests | Google Fonts, 5 families | self-hosted, 3 families, subset by `unicode-range` |
-| Landing components | 52 files | 7 homepage + 4 shared |
+| Landing component files (.ts/.tsx) | 56 | 4 kept (chatbot, request modal, reviews, social styles) + 6 homepage + 4 shared |
 
 Lighthouse (mobile, production build served locally with `vite preview` — no compression or
 CDN caching, so Vercel should score at least this):
