@@ -11,7 +11,7 @@ export function HeroUndergroundJourney({ onStartProject, children }: HeroUndergr
   return (
     <div className="relative isolate bg-transparent" dir={dir}>
       <CinematicHero onStartProject={onStartProject} />
-      <div className="nextaura-glass-world">
+      <div className="aura-world">
         <DigitalFoundationChapter />
         {children}
       </div>

@@ -155,6 +155,7 @@ export function WebsiteAssistantChatbot() {
             <div
               ref={viewportRef}
               aria-live="polite"
+              data-lenis-prevent=""
               className="flex-1 space-y-3 overflow-y-auto px-3 py-4 sm:px-4"
             >
               {messages.map((message) => (

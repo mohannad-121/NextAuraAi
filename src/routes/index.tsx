@@ -11,9 +11,8 @@ import { CustomerReviewsSection } from "@/components/landing/CustomerReviewsSect
 import { Contact } from "@/components/landing/Contact";
 import { MobileCTA } from "@/components/landing/MobileCTA";
 import { EcosystemChapter, FaqChapter } from "@/components/landing/ReferenceChapters";
-import "@/styles/conicorn-rebuild.css";
-import "@/styles/conicorn-rebuild-finishing.css";
-import "@/styles/conicorn-fidelity.css";
+import "@/styles/aura.css";
+import "@/styles/aura-sections.css";
 const WebsiteAssistantChatbot = lazy(() =>
   import("@/components/landing/WebsiteAssistantChatbot").then((module) => ({
     default: module.WebsiteAssistantChatbot,
@@ -53,7 +52,7 @@ export const Route = createFileRoute("/")({
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Exo+2:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Exo+2:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap",
       },
     ],
   }),

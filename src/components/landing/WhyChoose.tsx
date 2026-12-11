@@ -1,71 +1,100 @@
+import { LifeBuoy } from "lucide-react";
+import { AuraCard } from "@/components/aura/AuraCard";
+import { AuraSection, SectionHeader } from "@/components/aura/AuraSection";
 import { homepageContent } from "@/i18n/homepageContent";
 import { useLanguage } from "@/i18n/translations";
 
+/** Small UI vignettes, drawn in CSS, one per benefit. Decorative only. */
 function BenefitArtwork({ index }: { index: number }) {
   if (index === 0)
     return (
-      <div className="con-why-art con-why-art-1" aria-hidden="true">
-        <div className="con-benefit-dashboard">
-          <span className="con-benefit-status">LIVE</span>
-          <b>One clear system</b>
-          <i />
-          <i />
-          <i />
+      <div className="aura-art aura-art-system" aria-hidden="true">
+        <div className="aura-art-window">
+          <div className="aura-art-window-top">
+            <i />
+            <i />
+            <i />
+            <b>Live</b>
+          </div>
+          <div className="aura-art-rows">
+            <span style={{ width: "72%" }} />
+            <span style={{ width: "54%" }} />
+            <span style={{ width: "86%" }} />
+          </div>
+          <div className="aura-art-kpis">
+            <i />
+            <i />
+            <i />
+          </div>
         </div>
       </div>
     );
   if (index === 1)
     return (
-      <div className="con-why-art con-why-art-2" aria-hidden="true">
-        <svg className="con-benefit-flow" viewBox="0 0 320 190">
-          <path d="M38 132 C92 28 205 37 277 95" />
-          <circle cx="38" cy="132" r="12" />
-          <circle cx="158" cy="54" r="17" />
-          <circle cx="277" cy="95" r="12" />
+      <div className="aura-art aura-art-flow" aria-hidden="true">
+        <svg viewBox="0 0 320 170" fill="none">
+          <defs>
+            <linearGradient id="aura-flow" x1="0" x2="1">
+              <stop stopColor="#a78bfa" />
+              <stop offset="1" stopColor="#38bdf8" />
+            </linearGradient>
+          </defs>
+          <path
+            className="aura-art-flow-path"
+            d="M36 120 C96 20 214 26 284 86"
+            stroke="url(#aura-flow)"
+            strokeWidth="2.5"
+          />
+          <circle cx="36" cy="120" r="9" />
+          <circle cx="284" cy="86" r="9" />
         </svg>
-        <span className="con-benefit-agent">AI</span>
+        <span className="aura-art-node aura-art-node-web">Web</span>
+        <span className="aura-art-node aura-art-node-ai">AI</span>
+        <span className="aura-art-node aura-art-node-ops">Ops</span>
       </div>
     );
   return (
-    <div className="con-why-art con-why-art-3" aria-hidden="true">
-      <div className="con-benefit-stages">
-        <span>01</span>
-        <span>02</span>
-        <span>03</span>
-      </div>
-      <div className="con-benefit-release">
-        <b>Ready</b>
-        <i />
+    <div className="aura-art aura-art-stages" aria-hidden="true">
+      <ol>
+        <li data-done>01</li>
+        <li data-done>02</li>
+        <li data-active>03</li>
+      </ol>
+      <div className="aura-art-progress">
+        <span />
       </div>
     </div>
   );
 }
 
 export function WhyChoose() {
-  const { language, dir } = useLanguage();
+  const { language } = useLanguage();
   const copy = homepageContent[language].benefits;
+  const after = copy.items[3];
+
   return (
-    <section className="con-why con-section" dir={dir}>
-      <div className="con-section-head">
-        <span className="con-section-label">{copy.eyebrow}</span>
-        <h2>{copy.title}</h2>
-        <p>{copy.body}</p>
-      </div>
-      <div className="con-why-grid">
+    <AuraSection className="aura-why" labelledBy="why-title">
+      <SectionHeader id="why-title" eyebrow={copy.eyebrow} title={copy.title} body={copy.body} />
+      <div className="aura-why-grid" data-reveal-stagger>
         {copy.items.slice(0, 3).map((item, index) => (
-          <article className="con-why-card" key={item.title}>
-            <BenefitArtwork index={index} />
-            <div className="con-why-copy">
-              <span>0{index + 1}</span>
-              <h3>{item.title}</h3>
-              <p>{item.description}</p>
-            </div>
-          </article>
+          <div className="aura-card-slot" key={item.title}>
+            <AuraCard className="aura-why-card">
+              <BenefitArtwork index={index} />
+              <div className="aura-card-body">
+                <span className="aura-card-index">0{index + 1}</span>
+                <h3 className="aura-card-title">{item.title}</h3>
+                <p className="aura-card-text">{item.description}</p>
+              </div>
+            </AuraCard>
+          </div>
         ))}
       </div>
-      <p className="con-why-after">
-        <strong>{copy.items[3].title}.</strong> {copy.items[3].description}
+      <p className="aura-why-after" data-reveal>
+        <LifeBuoy aria-hidden="true" />
+        <span>
+          <strong>{after.title}.</strong> {after.description}
+        </span>
       </p>
-    </section>
+    </AuraSection>
   );
 }

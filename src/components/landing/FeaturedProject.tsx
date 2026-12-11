@@ -1,129 +1,200 @@
-import { useState } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { AuraCard } from "@/components/aura/AuraCard";
+import { AuraSection, SectionHeader } from "@/components/aura/AuraSection";
 import { homepageContent } from "@/i18n/homepageContent";
-import { useLanguage } from "@/i18n/translations";
+import { useLanguage, type Language } from "@/i18n/translations";
 
-const projects = [
+type ProjectId = keyof (typeof homepageContent)["en"]["featured"]["projects"];
+
+type Project = {
+  id: ProjectId;
+  url: string;
+  /** Base path in /public/work; desktop at -720/-1200(+), phone at -mobile-240/-390. */
+  shot: string;
+  desktopWidths: number[];
+  /** Fill in when confirmed — the card shows no stack tags while this is empty. */
+  stack: string[];
+};
+
+// Real screenshots of the live sites (captured for this page), newest work first.
+const featured: Project = {
+  id: "letsBake",
+  url: "https://let-s-bake-premium-hub.vercel.app/",
+  shot: "/work/lets-bake",
+  desktopWidths: [720, 960, 1440],
+  stack: [],
+};
+const others: Project[] = [
   {
     id: "aiFitCoach",
-    image: "/images/cinematic/NextAura FIT.jpg",
     url: "https://aifitcoach.dev/",
-    objectPosition: "center center",
-  },
-  {
-    id: "letsBake",
-    image: "/images/cinematic/lets-bake.png",
-    url: "https://let-s-bake-premium-hub.vercel.app/",
-    objectPosition: "center center",
+    shot: "/work/nextaura-fit",
+    desktopWidths: [720, 1200],
+    stack: [],
   },
   {
     id: "arzanaArabia",
-    image: "/images/cinematic/saudi.png",
     url: "https://arzanaco.com/",
-    objectPosition: "center center",
+    shot: "/work/arzana-arabia",
+    desktopWidths: [720, 1200],
+    stack: [],
   },
   {
     id: "alKamalRestaurant",
-    image: "https://alkamalrestaurant.com/images/storefront.jpg",
     url: "https://alkamalrestaurant.com/",
-    objectPosition: "center center",
+    shot: "/work/al-kamal",
+    desktopWidths: [720, 1200],
+    stack: [],
   },
   {
     id: "tasweq",
-    image: "https://www.tasweq.store/logo.jpg",
     url: "https://www.tasweq.store/",
-    objectPosition: "center center",
+    shot: "/work/tasweq",
+    desktopWidths: [720, 1200],
+    stack: [],
   },
-] as const;
+];
+const ALL = [featured, ...others];
+
+const labels: Record<Language, { live: string; bilingual: string; count: (n: number) => string }> =
+  {
+    en: { live: "Live", bilingual: "Arabic + English", count: (n) => `${n} live projects` },
+    ar: { live: "منشور", bilingual: "عربي + إنجليزي", count: (n) => `${n} مشاريع منشورة` },
+    es: { live: "En vivo", bilingual: "Árabe + inglés", count: (n) => `${n} proyectos en vivo` },
+  };
+
+function screenshotAlt(language: Language, title: string) {
+  const { name } = splitTitle(title);
+  if (language === "ar") return `لقطة من موقع ${name} على الكمبيوتر`;
+  if (language === "es") return `Captura del sitio web de ${name} en escritorio`;
+  return `${name} website on desktop`;
+}
+
+/** "Al Kamal Restaurant — Traditional Breakfast" → name + subtitle. */
+function splitTitle(title: string) {
+  const [name, ...rest] = title.split(/\s*[—–]\s*/);
+  return { name, subtitle: rest.join(" — ") };
+}
+
+function Devices({
+  project,
+  alt,
+  large = false,
+}: {
+  project: Project;
+  alt: string;
+  large?: boolean;
+}) {
+  const widths = project.desktopWidths;
+  return (
+    <div className="aura-devices" data-large={large || undefined}>
+      <div className="aura-device-laptop">
+        <div className="aura-device-screen">
+          <img
+            src={`${project.shot}-${widths[large ? 1 : 0]}.webp`}
+            srcSet={widths.map((w) => `${project.shot}-${w}.webp ${w}w`).join(", ")}
+            sizes={large ? "(min-width: 1024px) 680px, 92vw" : "(min-width: 1024px) 520px, 92vw"}
+            alt={alt}
+            width={1440}
+            height={900}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </div>
+      <div className="aura-device-phone" aria-hidden="true">
+        <img
+          src={`${project.shot}-mobile-240.webp`}
+          srcSet={`${project.shot}-mobile-240.webp 240w, ${project.shot}-mobile-390.webp 390w`}
+          sizes={large ? "180px" : "130px"}
+          alt=""
+          width={390}
+          height={844}
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    </div>
+  );
+}
+
+function ProjectInfo({ project }: { project: Project }) {
+  const { language } = useLanguage();
+  const detail = homepageContent[language].featured.projects[project.id];
+  const { name, subtitle } = splitTitle(detail.title);
+  const tag = labels[language];
+  return (
+    <div className="aura-project-info">
+      <ul className="aura-tags" aria-label="Project tags">
+        <li>{detail.category}</li>
+        <li>{tag.bilingual}</li>
+        {project.stack.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+        <li data-live>
+          <span className="aura-live-dot" aria-hidden="true" />
+          {tag.live}
+        </li>
+      </ul>
+      <h3 className="aura-project-title">
+        {name}
+        {subtitle ? <span>{subtitle}</span> : null}
+      </h3>
+      <p className="aura-card-text">{detail.description}</p>
+      <a
+        href={project.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={detail.externalLabel}
+        className="aura-link"
+      >
+        {detail.cta}
+        <ArrowUpRight aria-hidden="true" className="rtl:-scale-x-100" />
+      </a>
+    </div>
+  );
+}
 
 export function FeaturedProject(_: { onStartProject: () => void }) {
-  const { language, dir } = useLanguage();
+  const { language } = useLanguage();
   const copy = homepageContent[language].featured;
-  const [index, setIndex] = useState(1);
-  const project = projects[index];
-  const detail = copy.projects[project.id];
-  const move = (direction: number) =>
-    setIndex((current) => (current + direction + projects.length) % projects.length);
+  const tag = labels[language];
 
   return (
-    <section className="con-projects con-section" dir={dir}>
-      <div className="con-section-head">
-        <span className="con-section-label">{copy.eyebrow}</span>
-        <h2>{copy.title}</h2>
-        <p>{copy.body}</p>
-      </div>
-      <div className="con-project-stage">
-        <button
-          type="button"
-          className="con-project-arrow con-project-prev"
-          onClick={() => move(-1)}
-          aria-label="Previous project"
-        >
-          <ArrowLeft size={22} />
-        </button>
-        <article className="con-project-feature" key={project.id}>
-          <div className="con-project-image">
-            <img
-              src={project.image}
-              alt={detail.imageAlt}
-              loading="lazy"
-              decoding="async"
-              style={{ objectPosition: project.objectPosition }}
+    <AuraSection className="aura-projects" labelledBy="projects-title">
+      <SectionHeader id="projects-title" eyebrow={copy.eyebrow} title={copy.title} body={copy.body}>
+        <p className="aura-projects-count" data-reveal>
+          <span className="aura-live-dot" aria-hidden="true" />
+          {tag.count(ALL.length)}
+        </p>
+      </SectionHeader>
+
+      <div data-reveal-stagger>
+        <div className="aura-card-slot">
+          <AuraCard className="aura-project-featured" tilt={2}>
+            <Devices
+              project={featured}
+              alt={screenshotAlt(language, copy.projects[featured.id].title)}
+              large
             />
-          </div>
-          <div className="con-project-info">
-            <span className="con-project-category">
-              {detail.category}{" "}
-              <b>
-                0{index + 1} / 0{projects.length}
-              </b>
-            </span>
-            <h3>{detail.title.replace(/\s*[—–]\s*/g, " ")}</h3>
-            <p>{detail.description}</p>
-            <a
-              href={project.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={detail.externalLabel}
-              className="con-inline-link"
-            >
-              {detail.cta}
-              <ArrowUpRight size={18} aria-hidden="true" />
-            </a>
-            <div className="con-project-facts">
-              <span>{detail.category}</span>
-              <span>NextAura AI</span>
-              <span>
-                {language === "ar"
-                  ? "مشروع حي"
-                  : language === "es"
-                    ? "Proyecto en vivo"
-                    : "Live project"}
-              </span>
-            </div>
-          </div>
-        </article>
-        <button
-          type="button"
-          className="con-project-arrow con-project-next"
-          onClick={() => move(1)}
-          aria-label="Next project"
-        >
-          <ArrowRight size={22} />
-        </button>
+            <ProjectInfo project={featured} />
+          </AuraCard>
+        </div>
       </div>
-      <div className="con-project-pagination" role="group" aria-label="Select project">
-        {projects.map((item, position) => (
-          <button
-            type="button"
-            key={item.id}
-            className={index === position ? "is-active" : ""}
-            onClick={() => setIndex(position)}
-            aria-label={copy.projects[item.id].title}
-            aria-current={index === position ? "true" : undefined}
-          />
+
+      <ul className="aura-projects-grid" data-reveal-stagger>
+        {others.map((project) => (
+          <li className="aura-card-slot" key={project.id}>
+            <AuraCard as="article" className="aura-project-card">
+              <Devices
+                project={project}
+                alt={screenshotAlt(language, copy.projects[project.id].title)}
+              />
+              <ProjectInfo project={project} />
+            </AuraCard>
+          </li>
         ))}
-      </div>
-    </section>
+      </ul>
+    </AuraSection>
   );
 }
