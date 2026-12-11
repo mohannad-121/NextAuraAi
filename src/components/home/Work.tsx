@@ -47,7 +47,7 @@ export function Work() {
           <img
             className="case-shot-desktop"
             src="/work/lets-bake-1440.webp"
-            srcSet="/work/lets-bake-720.webp 720w, /work/lets-bake-1440.webp 1440w"
+            srcSet="/work/lets-bake-720.webp 720w, /work/lets-bake-960.webp 960w, /work/lets-bake-1440.webp 1440w"
             sizes="(min-width: 64rem) 66vw, 100vw"
             width="1440"
             height="900"
@@ -58,6 +58,8 @@ export function Work() {
           <img
             className="case-shot-mobile"
             src="/work/lets-bake-mobile-390.webp"
+            srcSet="/work/lets-bake-mobile-240.webp 240w, /work/lets-bake-mobile-390.webp 390w"
+            sizes="(min-width: 64rem) 10.5rem, 24vw"
             width="390"
             height="844"
             alt={copy.mobileAlt}
@@ -125,6 +127,8 @@ export function Work() {
                 <img
                   className="work-thumb"
                   src={`/work/${project.image}-720.webp`}
+                  srcSet={`/work/${project.image}-480.webp 480w, /work/${project.image}-720.webp 720w`}
+                  sizes="(min-width: 48rem) 18rem, 85vw"
                   width="720"
                   height="450"
                   alt={detail.alt}

@@ -13,6 +13,7 @@ import { LanguageProvider } from "@/i18n/translations";
 import { siteCopy } from "@/i18n/siteCopy";
 
 import appCss from "../styles.css?url";
+import frauncesLatin from "@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2?url";
 
 const Analytics = lazy(() =>
   import("@vercel/analytics/react").then((module) => ({ default: module.Analytics })),
@@ -94,6 +95,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         rel: "stylesheet",
         href: appCss,
+      },
+      // The hero headline is the LCP element: fetch its face alongside the CSS.
+      {
+        rel: "preload",
+        href: frauncesLatin,
+        as: "font",
+        type: "font/woff2",
+        crossOrigin: "anonymous",
       },
       {
         rel: "icon",

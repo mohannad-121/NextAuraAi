@@ -27,7 +27,7 @@ export function Hero({ onStartProject }: { onStartProject: () => void }) {
       <figure className="hero-figure">
         <img
           src="/work/lets-bake-1440.webp"
-          srcSet="/work/lets-bake-720.webp 720w, /work/lets-bake-1440.webp 1440w"
+          srcSet="/work/lets-bake-720.webp 720w, /work/lets-bake-960.webp 960w, /work/lets-bake-1440.webp 1440w"
           sizes="(min-width: 64rem) 52vw, 100vw"
           width="1440"
           height="900"

@@ -8,12 +8,18 @@ import { Services } from "@/components/home/Services";
 import { Studio } from "@/components/home/Studio";
 import { Founders } from "@/components/home/Founders";
 import { Faq } from "@/components/home/Faq";
-import { CustomerReviewsSection } from "@/components/landing/CustomerReviewsSection";
 import { siteCopy } from "@/i18n/siteCopy";
 
 const WebsiteAssistantChatbot = lazy(() =>
   import("@/components/landing/WebsiteAssistantChatbot").then((module) => ({
     default: module.WebsiteAssistantChatbot,
+  })),
+);
+
+// Reviews need Supabase and sit at the bottom of the page: load them after first paint.
+const CustomerReviewsSection = lazy(() =>
+  import("@/components/landing/CustomerReviewsSection").then((module) => ({
+    default: module.CustomerReviewsSection,
   })),
 );
 
@@ -41,11 +47,11 @@ export const Route = createFileRoute("/")({
 function HomePage() {
   const navigate = useNavigate();
   const startProject = () => navigate({ to: "/start-project" });
-  const [chatbotReady, setChatbotReady] = useState(false);
+  const [idleReady, setIdleReady] = useState(false);
 
   // The assistant is not needed for first paint: load it when the browser is idle.
   useEffect(() => {
-    const ready = () => setChatbotReady(true);
+    const ready = () => setIdleReady(true);
     const idle =
       typeof window.requestIdleCallback === "function"
         ? window.requestIdleCallback(ready, { timeout: 5000 })
@@ -67,10 +73,14 @@ function HomePage() {
         <Studio />
         <Founders />
         <Faq />
-        <CustomerReviewsSection />
+        {idleReady ? (
+          <Suspense fallback={null}>
+            <CustomerReviewsSection />
+          </Suspense>
+        ) : null}
       </main>
       <SiteFooter onStartProject={startProject} />
-      {chatbotReady ? (
+      {idleReady ? (
         <Suspense fallback={null}>
           <WebsiteAssistantChatbot />
         </Suspense>
