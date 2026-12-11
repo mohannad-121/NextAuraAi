@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import { ArrowUpRight, Mail, MapPin, MessageCircle } from "lucide-react";
 import {
   FaFacebookF,
@@ -7,245 +8,181 @@ import {
   FaWhatsapp,
   FaYoutube,
 } from "react-icons/fa6";
+import { AuraCard } from "@/components/aura/AuraCard";
+import { AuraSection } from "@/components/aura/AuraSection";
+import { BrandSymbol } from "@/components/landing/BrandSymbol";
+import { useMagnetic } from "@/hooks/useAura";
 import { homepageContent } from "@/i18n/homepageContent";
 import { useLanguage } from "@/i18n/translations";
-import { BrandSymbol } from "@/components/landing/BrandSymbol";
-import { socialBrandClassName } from "@/components/landing/socialBrandStyles";
 
 type ContactProps = { onStartProject: () => void };
 
+const EMAIL = "info@next-aura-ai.com";
+const WHATSAPP = "https://wa.me/962799195498";
+
+const SOCIALS = [
+  { label: "LinkedIn", href: "https://linkedin.com/company/nextaura-ai", icon: FaLinkedinIn },
+  { label: "Instagram", href: "https://www.instagram.com/nextauraai/", icon: FaInstagram },
+  { label: "Facebook", href: "https://www.facebook.com/Nextauraai", icon: FaFacebookF },
+  { label: "YouTube", href: "https://www.youtube.com/@NextAuraAI-Solutions", icon: FaYoutube },
+  { label: "TikTok", href: "https://www.tiktok.com/@nextaura_ai", icon: FaTiktok },
+  { label: "WhatsApp", href: WHATSAPP, icon: FaWhatsapp },
+];
+
 export function Contact({ onStartProject }: ContactProps) {
-  const { language, dir } = useLanguage();
+  const { language } = useLanguage();
   const page = homepageContent[language];
   const copy = page.cta;
   const nav = page.nav;
   const footer = page.footer;
-  const navigation = [
+  const primaryRef = useRef<HTMLButtonElement>(null);
+  useMagnetic(primaryRef);
+
+  const navigation: Array<[string, string]> = [
     [nav.home, "#home"],
     [nav.services, "#services"],
     [nav.projects, "#projects"],
     [nav.team, "#team"],
     [nav.contact, "#contact"],
   ];
-  const services = page.services.items.slice(0, 6).map((item) => item.title);
+  const services = page.services.items.map((item) => item.title);
 
   return (
-    <section
-      className="relative overflow-hidden pt-[var(--section-space)] bg-transparent"
-      dir={dir}
-    >
-      <div className="homepage-container">
-        <div className="relative overflow-hidden rounded-2xl border border-white/12 bg-slate-950/60 backdrop-blur-xl px-5 py-12 sm:px-10 sm:py-16 lg:px-14 lg:py-20 shadow-[0_24px_64px_rgba(0,0,0,0.4)]">
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_18%_20%,rgb(124_58_237_/_0.22),transparent_40%),radial-gradient(circle_at_85%_78%,rgb(14_165_233_/_0.18),transparent_45%)]" />
-          <div className="relative grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
-            <div>
-              <div className="section-eyebrow">{copy.eyebrow}</div>
-              <h2 className="mt-5 max-w-4xl text-balance text-4xl font-semibold leading-[1.06] sm:text-5xl lg:text-6xl">
-                {copy.title}
-              </h2>
-              <p className="mt-7 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">
-                {copy.body}
-              </p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <button
-                  type="button"
-                  onClick={onStartProject}
-                  className="premium-button premium-button-primary cursor-pointer justify-center"
-                >
-                  {copy.start}
-                  <ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" />
-                </button>
-                <a
-                  href="https://wa.me/962799195498"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`${socialBrandClassName("https://wa.me/962799195498", "WhatsApp", "cta")} justify-center`}
-                >
-                  <MessageCircle className="h-4 w-4" />
-                  {copy.whatsapp}
+    <AuraSection className="aura-contact" labelledBy="contact-title" stars={0.9}>
+      <div className="aura-card-slot" data-reveal>
+        <AuraCard className="aura-contact-card" tilt={0}>
+          <div className="aura-contact-glow" aria-hidden="true" />
+          <div className="aura-contact-copy">
+            <p className="aura-eyebrow">
+              <span className="aura-eyebrow-line" aria-hidden="true" />
+              {copy.eyebrow}
+            </p>
+            <h2 id="contact-title" className="aura-section-title">
+              {copy.title}
+            </h2>
+            <p className="aura-section-body">{copy.body}</p>
+            <div className="aura-contact-actions">
+              <button
+                ref={primaryRef}
+                type="button"
+                onClick={onStartProject}
+                className="aura-btn aura-btn-primary"
+              >
+                <span>{copy.start}</span>
+                <ArrowUpRight aria-hidden="true" className="rtl:-scale-x-100" />
+              </button>
+              <a
+                href={WHATSAPP}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="aura-btn aura-btn-glass"
+              >
+                <FaWhatsapp aria-hidden="true" />
+                <span>{copy.whatsapp}</span>
+              </a>
+            </div>
+          </div>
+          <ul className="aura-contact-links">
+            <li>
+              <a href={`mailto:${EMAIL}`} className="aura-contact-row">
+                <Mail aria-hidden="true" />
+                <span>
+                  <small>Email</small>
+                  {EMAIL}
+                </span>
+                <ArrowUpRight aria-hidden="true" className="rtl:-scale-x-100" />
+              </a>
+            </li>
+            <li>
+              <a
+                href={WHATSAPP}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="aura-contact-row"
+              >
+                <MessageCircle aria-hidden="true" />
+                <span>
+                  <small>WhatsApp</small>
+                  <bdi>+962 7 9919 5498</bdi>
+                </span>
+                <ArrowUpRight aria-hidden="true" className="rtl:-scale-x-100" />
+              </a>
+            </li>
+            <li className="aura-contact-row" data-static>
+              <MapPin aria-hidden="true" />
+              <span>{footer.location}</span>
+            </li>
+          </ul>
+        </AuraCard>
+      </div>
+
+      <footer className="aura-footer">
+        <div className="aura-footer-grid">
+          <div className="aura-footer-brand">
+            <a href="#home" className="aura-footer-logo" aria-label="NextAura AI home">
+              <BrandSymbol className="h-10 w-10" imageClassName="h-full w-full" />
+              <span>NextAura AI</span>
+            </a>
+            <p>{footer.description}</p>
+            <ul className="aura-socials" aria-label="NextAura AI social media">
+              {SOCIALS.map((social) => (
+                <li key={social.label}>
+                  <a
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`NextAura AI on ${social.label}`}
+                    title={social.label}
+                  >
+                    <social.icon aria-hidden="true" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <nav className="aura-footer-col" aria-labelledby="footer-nav-title">
+            <h3 id="footer-nav-title">{footer.navigation}</h3>
+            <ul>
+              {navigation.map(([label, href]) => (
+                <li key={href}>
+                  <a href={href}>{label}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className="aura-footer-col">
+            <h3>{footer.services}</h3>
+            <ul>
+              {services.map((service) => (
+                <li key={service}>
+                  <a href="#services">{service}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="aura-footer-col">
+            <h3>{footer.contact}</h3>
+            <ul>
+              <li>
+                <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+              </li>
+              <li>
+                <a href={WHATSAPP} target="_blank" rel="noopener noreferrer">
+                  <bdi>+962 7 9919 5498</bdi>
                 </a>
-              </div>
-            </div>
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
-              <ContactLink
-                icon={Mail}
-                label="Email"
-                value="info@next-aura-ai.com"
-                href="mailto:info@next-aura-ai.com"
-              />
-              <ContactLink
-                icon={MessageCircle}
-                label="WhatsApp"
-                value="+962 7 9919 5498"
-                href="https://wa.me/962799195498"
-              />
-              <div className="flex items-center gap-4 border-t border-white/10 py-4 text-slate-300">
-                <MapPin className="h-5 w-5 text-cyan-300" />
-                <span>{footer.location}</span>
-              </div>
-            </div>
+              </li>
+              <li>{footer.location}</li>
+            </ul>
           </div>
         </div>
-
-        <footer className="relative pb-28 pt-16 md:pb-10 lg:pt-24">
-          <div className="grid gap-12 border-b border-white/10 pb-14 md:grid-cols-2 lg:grid-cols-[1.3fr_0.7fr_1fr_0.9fr]">
-            <div>
-              <BrandSymbol className="h-11 w-11" imageClassName="h-full w-full" />
-              <p className="mt-6 max-w-sm text-sm leading-7 text-slate-400">{footer.description}</p>
-              <div className="mt-6 flex flex-wrap gap-2" aria-label="NextAura AI social media">
-                <a
-                  href="https://linkedin.com/company/nextaura-ai"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Visit NextAura AI on LinkedIn"
-                  className={socialBrandClassName(
-                    "https://linkedin.com/company/nextaura-ai",
-                    "LinkedIn",
-                  )}
-                >
-                  <FaLinkedinIn className="h-4 w-4" />
-                </a>
-                <a
-                  href="https://www.instagram.com/nextauraai/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Visit NextAura AI on Instagram"
-                  className={socialBrandClassName(
-                    "https://www.instagram.com/nextauraai/",
-                    "Instagram",
-                  )}
-                >
-                  <FaInstagram className="h-4 w-4" />
-                </a>
-                <a
-                  href="https://www.facebook.com/Nextauraai"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Visit NextAura AI on Facebook"
-                  className={socialBrandClassName(
-                    "https://www.facebook.com/Nextauraai",
-                    "Facebook",
-                  )}
-                >
-                  <FaFacebookF className="h-4 w-4" />
-                </a>
-                <a
-                  href="https://www.youtube.com/@NextAuraAI-Solutions"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Visit NextAura AI on YouTube"
-                  className={socialBrandClassName(
-                    "https://www.youtube.com/@NextAuraAI-Solutions",
-                    "YouTube",
-                  )}
-                >
-                  <FaYoutube className="h-4 w-4" />
-                </a>
-                <a
-                  href="http://tiktok.com/@nextaura_ai"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Visit NextAura AI on TikTok"
-                  className={socialBrandClassName("http://tiktok.com/@nextaura_ai", "TikTok")}
-                >
-                  <FaTiktok className="h-4 w-4" />
-                </a>
-                <a
-                  href="mailto:info@next-aura-ai.com"
-                  aria-label="Email NextAura AI"
-                  className={socialBrandClassName("mailto:info@next-aura-ai.com", "Email")}
-                >
-                  <Mail className="h-4 w-4" />
-                </a>
-              </div>
-            </div>
-            <FooterColumn title={footer.navigation} items={navigation} />
-            <div>
-              <h3 className="text-sm font-semibold text-white">{footer.services}</h3>
-              <ul className="mt-5 space-y-3 text-sm text-slate-400">
-                {services.map((service) => (
-                  <li key={service}>{service}</li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h3 className="text-sm font-semibold text-white">{footer.contact}</h3>
-              <div className="mt-5 space-y-3 text-sm text-slate-400">
-                <a
-                  className={socialBrandClassName("mailto:info@next-aura-ai.com", "Email", "text")}
-                  href="mailto:info@next-aura-ai.com"
-                >
-                  info@next-aura-ai.com
-                </a>
-                <a
-                  className={socialBrandClassName("https://wa.me/962799195498", "WhatsApp", "text")}
-                  href="https://wa.me/962799195498"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  +962 7 9919 5498
-                </a>
-                <p>{footer.location}</p>
-              </div>
-            </div>
-          </div>
-          <div className="flex flex-col gap-4 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
-            <span>© {new Date().getFullYear()} NextAura AI</span>
-            <div className="flex flex-wrap gap-5">
-              <span>{footer.privacy}</span>
-              <span>{footer.terms}</span>
-              <span>{footer.built}</span>
-            </div>
-          </div>
-        </footer>
-      </div>
-    </section>
-  );
-}
-
-function ContactLink({
-  icon: Icon,
-  label,
-  value,
-  href,
-}: {
-  icon: typeof Mail;
-  label: string;
-  value: string;
-  href: string;
-}) {
-  return (
-    <a
-      href={href}
-      target={href.startsWith("http") ? "_blank" : undefined}
-      rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
-      className={socialBrandClassName(href, label, "row")}
-    >
-      <span className="flex items-center gap-4">
-        <Icon className="h-5 w-5" />
-        <span>
-          <span className="block text-xs uppercase tracking-[0.14em] text-slate-500">{label}</span>
-          <span className="mt-1 block text-sm">{value}</span>
-        </span>
-      </span>
-      <ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" />
-    </a>
-  );
-}
-
-function FooterColumn({ title, items }: { title: string; items: string[][] }) {
-  return (
-    <div>
-      <h3 className="text-sm font-semibold text-white">{title}</h3>
-      <ul className="mt-5 space-y-3 text-sm text-slate-400">
-        {items.map(([label, href]) => (
-          <li key={href}>
-            <a href={href} className="transition hover:text-white">
-              {label}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
+        <div className="aura-footer-bottom">
+          <span>© {new Date().getFullYear()} NextAura AI</span>
+          <span>{footer.built}</span>
+        </div>
+        <div className="aura-footer-wordmark" aria-hidden="true">
+          NextAura AI
+        </div>
+      </footer>
+    </AuraSection>
   );
 }
