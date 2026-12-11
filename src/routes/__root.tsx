@@ -6,12 +6,14 @@ import {
   useRouter,
   HeadContent,
   Scripts,
+  type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { lazy, type ReactNode, Suspense, useEffect, useState } from "react";
-import { SpaceAmbientAudio } from "@/components/landing/SpaceAmbientAudio";
 import { LanguageProvider } from "@/i18n/translations";
+import { siteCopy } from "@/i18n/siteCopy";
 
 import appCss from "../styles.css?url";
+import frauncesLatin from "@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2?url";
 
 const Analytics = lazy(() =>
   import("@vercel/analytics/react").then((module) => ({ default: module.Analytics })),
@@ -39,7 +41,7 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
 
@@ -79,31 +81,28 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "NextAura AI | Websites, AI Solutions & Business Automation" },
-      {
-        name: "description",
-        content:
-          "NextAura AI builds premium websites, AI assistants, automation systems, CRM platforms, MVPs, and custom digital products for businesses in Jordan, the UAE, and beyond.",
-      },
+      { title: siteCopy.en.meta.title },
+      { name: "description", content: siteCopy.en.meta.description },
       { name: "author", content: "NextAura AI" },
-      {
-        property: "og:title",
-        content: "NextAura AI | Websites, AI Solutions & Business Automation",
-      },
-      {
-        property: "og:description",
-        content:
-          "Websites, AI solutions, business automation, CRM platforms, MVPs, and custom software.",
-      },
+      { property: "og:title", content: siteCopy.en.meta.title },
+      { property: "og:description", content: siteCopy.en.meta.description },
       { property: "og:type", content: "website" },
-      { property: "og:image", content: "/images/cinematic/nextaura-ai-hero.webp" },
+      { property: "og:image", content: "/work/lets-bake-1440.webp" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "theme-color", content: "#030817" },
+      { name: "theme-color", content: "#F3EFE6" },
     ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
+      },
+      // The hero headline is the LCP element: fetch its face alongside the CSS.
+      {
+        rel: "preload",
+        href: frauncesLatin,
+        as: "font",
+        type: "font/woff2",
+        crossOrigin: "anonymous",
       },
       {
         rel: "icon",
@@ -123,12 +122,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: "/apple-touch-icon.png?v=3",
       },
       { rel: "manifest", href: "/site.webmanifest" },
-      {
-        rel: "preload",
-        href: "/images/cinematic/hero-robot-poster.webp",
-        as: "image",
-        type: "image/webp",
-      },
     ],
   }),
   shellComponent: RootShell,
@@ -142,8 +135,7 @@ function RootShell({ children }: { children: ReactNode }) {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: "NextAura AI",
-    description:
-      "Websites, AI assistants, automation systems, CRM platforms, MVPs, and custom digital products.",
+    description: siteCopy.en.meta.description,
     email: "info@next-aura-ai.com",
     areaServed: ["Jordan", "United Arab Emirates"],
     sameAs: ["https://linkedin.com/company/nextaura-ai"],
@@ -193,7 +185,6 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <LanguageProvider>
-        <SpaceAmbientAudio />
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
         <Outlet />
         {analyticsReady ? (

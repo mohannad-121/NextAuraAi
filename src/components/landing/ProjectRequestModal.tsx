@@ -9,7 +9,6 @@ import {
   useState,
 } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { gsap } from "gsap";
 import {
   AlertTriangle,
   ArrowLeft,
@@ -35,7 +34,7 @@ import {
 } from "lucide-react";
 import { LanguageSwitcher, useLanguage } from "@/i18n/translations";
 import type { Language } from "@/i18n/translations";
-import { ProjectPageTail } from "@/components/landing/ProjectPageTail";
+import { SiteFooter } from "@/components/site/SiteFooter";
 import { socialBrandClassName } from "@/components/landing/socialBrandStyles";
 import {
   CURRENCIES,
@@ -159,22 +158,26 @@ export function ProjectRequestModal({
   useLayoutEffect(() => {
     if (reduceMotion || !formSurfaceRef.current || submission) return;
 
-    const context = gsap.context(() => {
-      gsap.fromTo(
-        ".nxa-project-step-animate",
-        { autoAlpha: 0, y: 14 },
+    // Native Web Animations API: same 14px rise + fade, 60ms stagger, no library.
+    const targets = formSurfaceRef.current.querySelectorAll<HTMLElement>(
+      ".nxa-project-step-animate",
+    );
+    const animations = Array.from(targets, (element, index) =>
+      element.animate(
+        [
+          { opacity: 0, transform: "translateY(14px)" },
+          { opacity: 1, transform: "none" },
+        ],
         {
-          autoAlpha: 1,
-          y: 0,
-          duration: 0.42,
-          ease: "power2.out",
-          stagger: 0.06,
-          clearProps: "transform,opacity,visibility",
+          duration: 420,
+          delay: index * 60,
+          easing: "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+          fill: "backwards",
         },
-      );
-    }, formSurfaceRef);
+      ),
+    );
 
-    return () => context.revert();
+    return () => animations.forEach((animation) => animation.cancel());
   }, [reduceMotion, step, submission]);
 
   useEffect(() => {
@@ -559,7 +562,7 @@ export function ProjectRequestModal({
   };
 
   const progress = ((step + 1) / STEP_COUNT) * 100;
-  const outerClass = isPage ? "nxa-project-page" : "nxa-project-modal";
+  const outerClass = isPage ? "nxa-project-page theme-ink" : "nxa-project-modal theme-ink";
 
   return (
     <AnimatePresence>
@@ -584,7 +587,7 @@ export function ProjectRequestModal({
           >
             <header className="nxa-project-topbar">
               <button type="button" className="nxa-project-brand" onClick={requestClose}>
-                <img src="/images/cinematic/logo-no-background.png" alt="NextAura AI" />
+                <img src="/brand/mark-paper.png" alt="NextAura AI" width="37" height="24" />
                 <span>NextAura AI</span>
               </button>
               <div className="nxa-project-top-actions">
@@ -838,7 +841,7 @@ export function ProjectRequestModal({
                 language={language}
               />
             </div>
-            {isPage ? <ProjectPageTail /> : null}
+            {isPage ? <SiteFooter showContact={false} internalPage /> : null}
           </motion.div>
         </motion.div>
       ) : null}

@@ -982,13 +982,15 @@ export function LanguageSwitcher() {
     <div ref={rootRef} className="language-switcher relative">
       <button
         type="button"
-        aria-label="Language"
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
         className="language-switcher-trigger inline-flex min-h-10 items-center gap-2 px-3 text-sm font-semibold text-foreground"
       >
-        <Globe2 className="h-4 w-4" style={{ color: "var(--cyan)" }} />
-        <span>{current.short}</span>
+        <Globe2 className="h-4 w-4" style={{ color: "var(--color-clay)" }} />
+        <span>
+          <span className="sr-only">Language: </span>
+          {current.short}
+        </span>
         <ChevronDown
           className={`h-3.5 w-3.5 text-muted-foreground transition-transform ${open ? "rotate-180" : ""}`}
         />
@@ -1014,7 +1016,9 @@ export function LanguageSwitcher() {
               >
                 <span>{option.label}</span>
                 <span className="flex h-5 w-5 items-center justify-center">
-                  {active ? <Check className="h-4 w-4" style={{ color: "var(--cyan)" }} /> : null}
+                  {active ? (
+                    <Check className="h-4 w-4" style={{ color: "var(--color-clay)" }} />
+                  ) : null}
                 </span>
               </button>
             );
