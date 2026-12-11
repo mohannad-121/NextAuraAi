@@ -49,7 +49,7 @@ export function NextAuraWorld({ children }: NextAuraWorldProps) {
     };
   }, []);
   return (
-    <div className="nextaura-editorial relative min-h-screen w-full selection:bg-violet-200 selection:text-slate-900">
+    <div className="aura-root relative min-h-screen w-full selection:bg-violet-500/40 selection:text-white">
       <div className="relative z-10 w-full overflow-hidden">{children}</div>
     </div>
   );
