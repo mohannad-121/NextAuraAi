@@ -1,8 +1,6 @@
-import { Eye, RotateCcw } from "lucide-react";
 import { useEffect, useState } from "react";
 import { getAnonymousVisitorId } from "@/lib/anonymousVisitor";
 import { getSupabaseClient } from "@/lib/supabase";
-import { useLanguage } from "@/i18n/translations";
 
 const COUNT_CACHE_KEY = "nextaura-last-confirmed-visitor-count";
 const CACHE_MAX_AGE_MS = 24 * 60 * 60 * 1_000;
@@ -65,24 +63,16 @@ function requestVisitorCount(force = false) {
   return visitorCountRequest!;
 }
 
-type VisitorCounterProps = {
-  accessibleLabel: string;
-  retryLabel: string;
-  unavailableLabel: string;
-};
-
-export function VisitorCounter({
-  accessibleLabel,
-  retryLabel,
-  unavailableLabel,
-}: VisitorCounterProps) {
-  const { language } = useLanguage();
+/**
+ * Registers this visit (same Supabase RPC as before) and returns the confirmed total.
+ * Returns the cached count first, then the server value; null when unavailable.
+ */
+export function useVisitorCount() {
   const [count, setCount] = useState<number | null>(null);
-  const [failed, setFailed] = useState(false);
 
-  const load = (force = false) => {
-    setFailed(false);
-    void requestVisitorCount(force)
+  useEffect(() => {
+    setCount(readCachedCount());
+    void requestVisitorCount()
       .then(setCount)
       .catch((error) => {
         if (import.meta.env.DEV) {
@@ -90,45 +80,8 @@ export function VisitorCounter({
             code: error instanceof Error ? error.message : "VISITOR_COUNT_UNAVAILABLE",
           });
         }
-        setFailed(true);
       });
-  };
-
-  useEffect(() => {
-    setCount(readCachedCount());
-    load();
   }, []);
 
-  const locale = language === "ar" ? "ar-JO" : language === "es" ? "es-ES" : "en-JO";
-  const formattedCount = count === null ? null : new Intl.NumberFormat(locale).format(count);
-  const content = (
-    <>
-      <Eye aria-hidden="true" className="h-4 w-4" strokeWidth={1.9} />
-      <span aria-live="polite">{formattedCount ?? "—"}</span>
-      {failed ? <RotateCcw aria-hidden="true" className="hero-visitor-retry-icon" /> : null}
-    </>
-  );
-
-  if (failed) {
-    return (
-      <button
-        type="button"
-        className="hero-visitor-counter hero-visitor-counter-retry"
-        aria-label={`${retryLabel}. ${formattedCount ?? unavailableLabel}`}
-        title={retryLabel}
-        onClick={() => load(true)}
-      >
-        {content}
-      </button>
-    );
-  }
-
-  return (
-    <span
-      className="hero-visitor-counter"
-      aria-label={formattedCount ? `${formattedCount} ${accessibleLabel}` : unavailableLabel}
-    >
-      {content}
-    </span>
-  );
+  return count;
 }

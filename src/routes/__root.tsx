@@ -10,6 +10,7 @@ import {
 } from "@tanstack/react-router";
 import { lazy, type ReactNode, Suspense, useEffect, useState } from "react";
 import { LanguageProvider } from "@/i18n/translations";
+import { siteCopy } from "@/i18n/siteCopy";
 
 import appCss from "../styles.css?url";
 
@@ -79,24 +80,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "NextAura AI | Websites, AI Solutions & Business Automation" },
-      {
-        name: "description",
-        content:
-          "NextAura AI builds premium websites, AI assistants, automation systems, CRM platforms, MVPs, and custom digital products for businesses in Jordan, the UAE, and beyond.",
-      },
+      { title: siteCopy.en.meta.title },
+      { name: "description", content: siteCopy.en.meta.description },
       { name: "author", content: "NextAura AI" },
-      {
-        property: "og:title",
-        content: "NextAura AI | Websites, AI Solutions & Business Automation",
-      },
-      {
-        property: "og:description",
-        content:
-          "Websites, AI solutions, business automation, CRM platforms, MVPs, and custom software.",
-      },
+      { property: "og:title", content: siteCopy.en.meta.title },
+      { property: "og:description", content: siteCopy.en.meta.description },
       { property: "og:type", content: "website" },
-      { property: "og:image", content: "/images/cinematic/nextaura-ai-hero.webp" },
+      { property: "og:image", content: "/work/lets-bake-1440.webp" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "theme-color", content: "#F3EFE6" },
     ],
@@ -136,8 +126,7 @@ function RootShell({ children }: { children: ReactNode }) {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: "NextAura AI",
-    description:
-      "Websites, AI assistants, automation systems, CRM platforms, MVPs, and custom digital products.",
+    description: siteCopy.en.meta.description,
     email: "info@next-aura-ai.com",
     areaServed: ["Jordan", "United Arab Emirates"],
     sameAs: ["https://linkedin.com/company/nextaura-ai"],

@@ -27,26 +27,13 @@ export function getSocialPlatform(value: string, label = ""): SocialPlatform {
   return platformMatchers.find(([, matcher]) => matcher.test(candidate))?.[0] ?? "default";
 }
 
-const platformStyles: Record<SocialPlatform, string> = {
-  linkedin:
-    "border-[#0a66c2]/55 bg-[#0a66c2]/12 !text-[#8ec8ff] shadow-[0_0_0_1px_rgb(10_102_194_/_0.06),0_10px_24px_rgb(10_102_194_/_0.08)] hover:border-[#0a66c2]/90 hover:bg-[#0a66c2]/20 hover:shadow-[0_12px_30px_rgb(10_102_194_/_0.22)] focus-visible:ring-[#49a4f5]/80",
-  facebook:
-    "border-[#1877f2]/55 bg-[#1877f2]/12 !text-[#9bc8ff] shadow-[0_0_0_1px_rgb(24_119_242_/_0.06),0_10px_24px_rgb(24_119_242_/_0.08)] hover:border-[#1877f2]/90 hover:bg-[#1877f2]/20 hover:shadow-[0_12px_30px_rgb(24_119_242_/_0.22)] focus-visible:ring-[#69a7ff]/80",
-  instagram:
-    "border-fuchsia-300/45 bg-[linear-gradient(135deg,rgb(249_24_128_/_0.15),rgb(138_58_185_/_0.16),rgb(252_175_69_/_0.12))] !text-[#ffc2e8] shadow-[0_10px_24px_rgb(214_42_126_/_0.09)] hover:border-fuchsia-300/75 hover:bg-[linear-gradient(135deg,rgb(249_24_128_/_0.23),rgb(138_58_185_/_0.25),rgb(252_175_69_/_0.18))] hover:shadow-[0_12px_30px_rgb(214_42_126_/_0.23)] focus-visible:ring-fuchsia-300/80",
-  youtube:
-    "border-red-400/55 bg-red-500/12 !text-red-200 shadow-[0_10px_24px_rgb(239_68_68_/_0.08)] hover:border-red-400/90 hover:bg-red-500/20 hover:shadow-[0_12px_30px_rgb(239_68_68_/_0.22)] focus-visible:ring-red-300/80",
-  tiktok:
-    "border-white/35 bg-zinc-950 !text-white shadow-[0_0_0_1px_rgb(255_255_255_/_0.07),0_10px_24px_rgb(0_0_0_/_0.35)] hover:border-white/70 hover:bg-zinc-900 hover:shadow-[0_0_24px_rgb(255_255_255_/_0.16)] focus-visible:ring-white/80",
-  whatsapp:
-    "border-[#25d366]/55 bg-[#25d366]/12 !text-[#a5f5c1] shadow-[0_10px_24px_rgb(37_211_102_/_0.08)] hover:border-[#25d366]/90 hover:bg-[#25d366]/20 hover:shadow-[0_12px_30px_rgb(37_211_102_/_0.22)] focus-visible:ring-[#72eea1]/80",
-  email:
-    "border-sky-300/55 bg-sky-400/12 !text-sky-100 shadow-[0_10px_24px_rgb(56_189_248_/_0.08)] hover:border-sky-200/90 hover:bg-sky-400/20 hover:shadow-[0_12px_30px_rgb(56_189_248_/_0.22)] focus-visible:ring-sky-200/80",
-  github:
-    "border-slate-300/35 bg-slate-100/8 !text-slate-100 shadow-[0_10px_24px_rgb(148_163_184_/_0.07)] hover:border-slate-200/70 hover:bg-slate-100/14 hover:shadow-[0_12px_30px_rgb(148_163_184_/_0.16)] focus-visible:ring-slate-200/80",
-  default:
-    "border-cyan-300/35 bg-cyan-300/10 !text-cyan-100 hover:border-cyan-200/70 hover:bg-cyan-300/15 focus-visible:ring-cyan-200/80",
-};
+/**
+ * One restrained treatment for every platform: hairline border, warm text, accent on hover.
+ * (Previously each platform had its own brand colour and glow halo.) Colours come from the
+ * theme tokens, so links read correctly on both paper and ink surfaces.
+ */
+const SOCIAL_LINK_STYLE =
+  "border-[color:var(--color-line)] bg-transparent text-[color:var(--color-foreground)] hover:border-[color:var(--color-clay)] hover:text-[color:var(--color-clay)]";
 
 const variants: Record<SocialLinkVariant, string> = {
   icon: "grid h-11 w-11 place-items-center rounded-full",
@@ -67,7 +54,7 @@ export function socialBrandClassName(
   return [
     variants[variant],
     `social-brand-link social-brand-${platform}`,
-    "border transition-[background-color,border-color,color,box-shadow,transform] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#071020]",
-    platformStyles[platform],
+    "border transition-colors duration-150",
+    SOCIAL_LINK_STYLE,
   ].join(" ");
 }

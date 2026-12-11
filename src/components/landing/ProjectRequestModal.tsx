@@ -34,7 +34,7 @@ import {
 } from "lucide-react";
 import { LanguageSwitcher, useLanguage } from "@/i18n/translations";
 import type { Language } from "@/i18n/translations";
-import { ProjectPageTail } from "@/components/landing/ProjectPageTail";
+import { SiteFooter } from "@/components/site/SiteFooter";
 import { socialBrandClassName } from "@/components/landing/socialBrandStyles";
 import {
   CURRENCIES,
@@ -562,7 +562,7 @@ export function ProjectRequestModal({
   };
 
   const progress = ((step + 1) / STEP_COUNT) * 100;
-  const outerClass = isPage ? "nxa-project-page" : "nxa-project-modal";
+  const outerClass = isPage ? "nxa-project-page theme-ink" : "nxa-project-modal theme-ink";
 
   return (
     <AnimatePresence>
@@ -587,7 +587,7 @@ export function ProjectRequestModal({
           >
             <header className="nxa-project-topbar">
               <button type="button" className="nxa-project-brand" onClick={requestClose}>
-                <img src="/images/cinematic/logo-no-background.png" alt="NextAura AI" />
+                <img src="/brand/mark-paper.png" alt="NextAura AI" width="37" height="24" />
                 <span>NextAura AI</span>
               </button>
               <div className="nxa-project-top-actions">
@@ -841,7 +841,7 @@ export function ProjectRequestModal({
                 language={language}
               />
             </div>
-            {isPage ? <ProjectPageTail /> : null}
+            {isPage ? <SiteFooter showContact={false} internalPage /> : null}
           </motion.div>
         </motion.div>
       ) : null}

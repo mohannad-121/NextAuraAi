@@ -1,74 +1,49 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { Nav } from "@/components/landing/Nav";
-import { HeroUndergroundJourney } from "@/components/landing/HeroUndergroundJourney";
-import { NextAuraWorld } from "@/components/landing/cinematic/NextAuraWorld";
-import { ServicesUniverse } from "@/components/landing/ServicesUniverse";
-import { FeaturedProject } from "@/components/landing/FeaturedProject";
-import { Team } from "@/components/landing/Team";
-import { WhyChoose } from "@/components/landing/WhyChoose";
+import { SiteHeader } from "@/components/site/SiteHeader";
+import { SiteFooter } from "@/components/site/SiteFooter";
+import { Hero } from "@/components/home/Hero";
+import { Work } from "@/components/home/Work";
+import { Services } from "@/components/home/Services";
+import { Studio } from "@/components/home/Studio";
+import { Founders } from "@/components/home/Founders";
+import { Faq } from "@/components/home/Faq";
 import { CustomerReviewsSection } from "@/components/landing/CustomerReviewsSection";
-import { Contact } from "@/components/landing/Contact";
-import { MobileCTA } from "@/components/landing/MobileCTA";
-import { EcosystemChapter, FaqChapter } from "@/components/landing/ReferenceChapters";
-import "@/styles/conicorn-rebuild.css";
-import "@/styles/conicorn-rebuild-finishing.css";
-import "@/styles/conicorn-fidelity.css";
+import { siteCopy } from "@/i18n/siteCopy";
+
 const WebsiteAssistantChatbot = lazy(() =>
   import("@/components/landing/WebsiteAssistantChatbot").then((module) => ({
     default: module.WebsiteAssistantChatbot,
   })),
 );
 
+const meta = siteCopy.en.meta;
+const OG_IMAGE = "/work/lets-bake-1440.webp";
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "NextAura AI | Websites, AI Solutions & Business Automation" },
-      {
-        name: "description",
-        content:
-          "NextAura AI builds premium websites, AI assistants, automation systems, CRM platforms, MVPs, and custom digital products for businesses in Jordan, the UAE, and beyond.",
-      },
-      {
-        property: "og:title",
-        content: "NextAura AI | Websites, AI Solutions & Business Automation",
-      },
-      {
-        property: "og:description",
-        content:
-          "Premium websites, AI assistants, automation systems, CRM platforms, MVPs, and custom digital products.",
-      },
+      { title: meta.title },
+      { name: "description", content: meta.description },
+      { property: "og:title", content: meta.title },
+      { property: "og:description", content: meta.description },
       { property: "og:type", content: "website" },
-      { property: "og:image", content: "/images/cinematic/nextaura-ai-hero.webp" },
+      { property: "og:image", content: OG_IMAGE },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "NextAura AI | Intelligent Digital Products" },
-      {
-        name: "twitter:description",
-        content: "Websites, AI solutions, automation, CRM platforms, MVPs, and custom software.",
-      },
-      { name: "twitter:image", content: "/images/cinematic/nextaura-ai-hero.webp" },
-    ],
-    links: [
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Exo+2:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap",
-      },
+      { name: "twitter:title", content: meta.title },
+      { name: "twitter:description", content: meta.description },
+      { name: "twitter:image", content: OG_IMAGE },
     ],
   }),
-  component: Index,
+  component: HomePage,
 });
 
-function Index() {
-  return <LandingPage />;
-}
-
-function LandingPage() {
+function HomePage() {
   const navigate = useNavigate();
   const startProject = () => navigate({ to: "/start-project" });
   const [chatbotReady, setChatbotReady] = useState(false);
 
+  // The assistant is not needed for first paint: load it when the browser is idle.
   useEffect(() => {
     const ready = () => setChatbotReady(true);
     const idle =
@@ -83,38 +58,23 @@ function LandingPage() {
   }, []);
 
   return (
-    <NextAuraWorld>
-      <main className="relative min-h-screen overflow-x-clip pb-24 md:pb-0">
-        <Nav onStartProject={startProject} />
-        <HeroUndergroundJourney onStartProject={startProject}>
-          <div id="why-choose" className="con-anchor">
-            <WhyChoose />
-          </div>
-          <div id="services" className="con-anchor">
-            <ServicesUniverse onStartProject={startProject} />
-          </div>
-          <div id="projects" className="con-anchor">
-            <FeaturedProject onStartProject={startProject} />
-          </div>
-          <EcosystemChapter />
-          <div id="team" className="con-anchor">
-            <Team />
-          </div>
-          <FaqChapter />
-          <div id="reviews" className="con-anchor">
-            <CustomerReviewsSection />
-          </div>
-          <div id="contact" className="con-anchor con-contact-shell">
-            <Contact onStartProject={startProject} />
-          </div>
-        </HeroUndergroundJourney>
-        <MobileCTA onStartProject={startProject} />
-        {chatbotReady ? (
-          <Suspense fallback={null}>
-            <WebsiteAssistantChatbot />
-          </Suspense>
-        ) : null}
+    <div className="site">
+      <SiteHeader onStartProject={startProject} />
+      <main id="main">
+        <Hero onStartProject={startProject} />
+        <Work />
+        <Services />
+        <Studio />
+        <Founders />
+        <Faq />
+        <CustomerReviewsSection />
       </main>
-    </NextAuraWorld>
+      <SiteFooter onStartProject={startProject} />
+      {chatbotReady ? (
+        <Suspense fallback={null}>
+          <WebsiteAssistantChatbot />
+        </Suspense>
+      ) : null}
+    </div>
   );
 }

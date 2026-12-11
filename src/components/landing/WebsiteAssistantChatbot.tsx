@@ -27,7 +27,6 @@ export function WebsiteAssistantChatbot() {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
-  const [contactVisible, setContactVisible] = useState(false);
   const [messages, setMessages] = useState<Message[]>(() => [
     {
       id: 1,
@@ -55,17 +54,6 @@ export function WebsiteAssistantChatbot() {
   useEffect(() => {
     viewportRef.current?.scrollTo({ top: viewportRef.current.scrollHeight, behavior: "smooth" });
   }, [messages, loading]);
-
-  useEffect(() => {
-    const contact = document.getElementById("contact");
-    if (!contact) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => setContactVisible(entry.isIntersecting),
-      { threshold: 0.08 },
-    );
-    observer.observe(contact);
-    return () => observer.disconnect();
-  }, []);
 
   const assistantSide = dir === "rtl" ? "left-4 sm:left-6" : "right-4 sm:right-6";
   const quickSuggestions = useMemo(() => copy.suggestions.slice(0, 4), [copy.suggestions]);
@@ -114,9 +102,7 @@ export function WebsiteAssistantChatbot() {
   };
 
   return (
-    <div
-      className={`fixed z-[80] flex flex-col items-end transition-[bottom] duration-200 md:bottom-6 ${contactVisible ? "bottom-4" : "bottom-24"} ${assistantSide}`}
-    >
+    <div className={`fixed bottom-4 z-[80] flex flex-col items-end md:bottom-6 ${assistantSide}`}>
       <AnimatePresence>
         {open ? (
           <motion.section
@@ -124,14 +110,14 @@ export function WebsiteAssistantChatbot() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 14, scale: 0.96 }}
             transition={{ duration: 0.18 }}
-            className="mb-3 flex h-[min(72vh,620px)] w-[calc(100vw-2rem)] max-w-[420px] flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#0b1529]/98 shadow-[0_24px_70px_rgb(0_0_0_/_0.48)] backdrop-blur-md sm:w-[420px]"
+            className="theme-ink mb-3 flex h-[min(72vh,620px)] w-[calc(100vw-2rem)] max-w-[420px] flex-col overflow-hidden rounded-md border border-white/15 shadow-[0_24px_60px_-20px_rgb(27_26_23_/_0.6)] sm:w-[420px]"
             dir={assistantLanguage === "ar" ? "rtl" : "ltr"}
           >
             <header className="flex items-center justify-between border-b border-primary/20 bg-card/60 px-4 py-3">
               <div className="flex min-w-0 items-center gap-3">
                 <span
-                  className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl shadow-[0_0_30px_oklch(0.68_0.22_28_/_0.28)]"
-                  style={{ background: "var(--gradient-primary)" }}
+                  className="grid h-10 w-10 shrink-0 place-items-center rounded-full"
+                  style={{ background: "var(--color-clay-on-ink)" }}
                 >
                   <Bot className="h-5 w-5 text-background" />
                 </span>
@@ -252,7 +238,7 @@ export function WebsiteAssistantChatbot() {
                   type="submit"
                   aria-label={copy.placeholders.send}
                   className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl text-background shadow-[0_0_30px_oklch(0.68_0.22_28_/_0.22)] transition-transform hover:-translate-y-0.5"
-                  style={{ background: "var(--gradient-primary)" }}
+                  style={{ background: "var(--color-clay-on-ink)" }}
                 >
                   <Send className="h-4 w-4" />
                 </button>
@@ -266,8 +252,7 @@ export function WebsiteAssistantChatbot() {
         type="button"
         onClick={() => setOpen((value) => !value)}
         aria-label={copy.placeholders.open}
-        className="group relative flex min-h-14 min-w-14 cursor-pointer items-center justify-center rounded-2xl border border-primary/35 text-background shadow-[0_12px_34px_rgb(0_0_0_/_0.34)] transition-[border-color,filter] duration-200 hover:border-cyan/60 hover:brightness-110 md:min-h-16 md:min-w-16"
-        style={{ background: "var(--gradient-primary)" }}
+        className="group relative flex min-h-14 min-w-14 cursor-pointer items-center justify-center rounded-full border border-[#1b1a17] bg-[#1b1a17] text-[#efeadf] shadow-[0_12px_30px_-12px_rgb(27_26_23_/_0.6)] transition-colors duration-150 hover:border-[#a63a0e] hover:bg-[#a63a0e]"
       >
         {open ? <X className="h-6 w-6" /> : <MessageCircle className="h-6 w-6" />}
       </button>
