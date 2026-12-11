@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { ensureGsap, prefersReducedMotion } from "@/lib/motion";
+import { ensureGsap, prefersReducedMotion, scheduleRefresh, whenNear } from "@/lib/motion";
 
 type AuraStarfieldProps = {
   /** Stars per 10,000 px² of the far layer; the near layer gets a third of that. */
@@ -59,34 +59,37 @@ export function AuraStarfield({ density = 1.1, className = "" }: AuraStarfieldPr
       draw(near, Math.round((area * density) / 3), 1.15, 13);
     };
 
-    render();
-    let resizeTimer = 0;
-    const observer = new ResizeObserver(() => {
-      window.clearTimeout(resizeTimer);
-      resizeTimer = window.setTimeout(render, 150);
+    return whenNear(root, () => {
+      render();
+      let resizeTimer = 0;
+      const observer = new ResizeObserver(() => {
+        window.clearTimeout(resizeTimer);
+        resizeTimer = window.setTimeout(render, 150);
+      });
+      observer.observe(root);
+
+      let cleanupMotion = () => {};
+      if (!prefersReducedMotion()) {
+        const { gsap } = ensureGsap();
+        const ctx = gsap.context(() => {
+          const trigger = { trigger: root, start: "top bottom", end: "bottom top", scrub: true };
+          gsap.fromTo(far, { yPercent: 0 }, { yPercent: -4, ease: "none", scrollTrigger: trigger });
+          gsap.fromTo(
+            near,
+            { yPercent: 0 },
+            { yPercent: -12, ease: "none", scrollTrigger: { ...trigger } },
+          );
+        }, root);
+        cleanupMotion = () => ctx.revert();
+        scheduleRefresh();
+      }
+
+      return () => {
+        observer.disconnect();
+        window.clearTimeout(resizeTimer);
+        cleanupMotion();
+      };
     });
-    observer.observe(root);
-
-    let cleanupMotion = () => {};
-    if (!prefersReducedMotion()) {
-      const { gsap } = ensureGsap();
-      const ctx = gsap.context(() => {
-        const trigger = { trigger: root, start: "top bottom", end: "bottom top", scrub: true };
-        gsap.fromTo(far, { yPercent: 0 }, { yPercent: -4, ease: "none", scrollTrigger: trigger });
-        gsap.fromTo(
-          near,
-          { yPercent: 0 },
-          { yPercent: -12, ease: "none", scrollTrigger: { ...trigger } },
-        );
-      }, root);
-      cleanupMotion = () => ctx.revert();
-    }
-
-    return () => {
-      observer.disconnect();
-      window.clearTimeout(resizeTimer);
-      cleanupMotion();
-    };
   }, [density]);
 
   return (

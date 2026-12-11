@@ -1,12 +1,12 @@
 import { useEffect, type RefObject } from "react";
-import { hasFinePointer, initSectionMotion, prefersReducedMotion } from "@/lib/motion";
+import { hasFinePointer, initSectionMotion, prefersReducedMotion, whenNear } from "@/lib/motion";
 
-/** Runs the shared reveal / parallax / counter system inside a section. */
+/** Runs the shared reveal / parallax / counter system inside a section, once it nears the viewport. */
 export function useSectionMotion(ref: RefObject<HTMLElement | null>) {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    return initSectionMotion(el);
+    return whenNear(el, () => initSectionMotion(el));
   }, [ref]);
 }
 

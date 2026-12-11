@@ -36,6 +36,40 @@ export function hasFinePointer() {
   );
 }
 
+let refreshTimer = 0;
+/** Coalesces ScrollTrigger.refresh() calls from many sections into one layout pass. */
+export function scheduleRefresh() {
+  if (typeof window === "undefined") return;
+  window.clearTimeout(refreshTimer);
+  refreshTimer = window.setTimeout(() => ensureGsap().ScrollTrigger.refresh(), 120);
+}
+
+/**
+ * Runs `init` once `el` comes within roughly a viewport of the screen, so work for
+ * sections far below the fold stays off the main thread during hydration.
+ * Returns a cleanup that disconnects the observer and runs init's cleanup.
+ */
+export function whenNear(el: Element, init: () => () => void, margin = "100% 0px") {
+  let cleanup: (() => void) | null = null;
+  if (typeof IntersectionObserver === "undefined") {
+    cleanup = init();
+    return () => cleanup?.();
+  }
+  const observer = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      observer.disconnect();
+      cleanup = init();
+    },
+    { rootMargin: margin },
+  );
+  observer.observe(el);
+  return () => {
+    observer.disconnect();
+    cleanup?.();
+  };
+}
+
 /**
  * Section reveals. Inside `root`:
  *  - [data-reveal]            fades up from 24px with a blur-to-sharp settle
@@ -46,7 +80,7 @@ export function hasFinePointer() {
  */
 export function initSectionMotion(root: HTMLElement) {
   if (prefersReducedMotion()) return () => {};
-  const { gsap, ScrollTrigger } = ensureGsap();
+  const { gsap } = ensureGsap();
 
   const ctx = gsap.context(() => {
     const single = gsap.utils.toArray<HTMLElement>("[data-reveal]", root);
@@ -116,6 +150,6 @@ export function initSectionMotion(root: HTMLElement) {
     });
   }, root);
 
-  ScrollTrigger.refresh();
+  scheduleRefresh();
   return () => ctx.revert();
 }
