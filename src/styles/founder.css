@@ -1,0 +1,597 @@
+/* Founder profile pages: a portfolio built from the same aura system as the homepage. */
+
+.founder-page {
+  background: var(--aura-navy-950);
+  color: var(--aura-text);
+}
+.founder-page .aura-eyebrow svg,
+.founder-subhead svg {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+/* ------------------------------------------------------------------ hero */
+
+.founder-hero {
+  padding: clamp(7.5rem, 12vw, 9.5rem) var(--aura-gutter) clamp(4rem, 8vw, 6rem);
+  background:
+    radial-gradient(60% 50% at 78% 30%, rgb(124 58 237 / 0.22), transparent 70%),
+    radial-gradient(50% 45% at 15% 80%, rgb(56 189 248 / 0.12), transparent 70%),
+    var(--aura-gradient-surface);
+}
+.founder-hero-glow {
+  position: absolute;
+  inset-inline-end: 8%;
+  top: 18%;
+  z-index: 0;
+  width: min(34rem, 70vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgb(124 58 237 / 0.32),
+    rgb(56 189 248 / 0.12) 45%,
+    transparent 70%
+  );
+  filter: blur(30px);
+  pointer-events: none;
+}
+.founder-hero-inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  margin: 0 auto;
+  max-width: 76rem;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  grid-template-areas:
+    "copy visual"
+    "stats stats";
+  align-items: center;
+}
+.founder-hero-copy {
+  grid-area: copy;
+  animation: aura-fade-up 900ms var(--aura-ease) both;
+}
+.founder-hero-visual {
+  grid-area: visual;
+  animation: aura-fade-up 900ms 120ms var(--aura-ease) both;
+}
+
+.founder-back {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid var(--aura-hairline);
+  border-radius: var(--aura-radius-pill);
+  background: rgb(255 255 255 / 0.04);
+  padding: 0 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--aura-text-muted);
+  transition:
+    color 300ms var(--aura-ease),
+    border-color 300ms var(--aura-ease),
+    background 300ms var(--aura-ease);
+}
+.founder-back svg {
+  width: 1rem;
+  height: 1rem;
+}
+.founder-back:hover {
+  border-color: var(--aura-hairline-strong);
+  background: rgb(255 255 255 / 0.08);
+  color: var(--aura-text);
+}
+.founder-back:focus-visible {
+  outline: 2px solid var(--aura-violet-400);
+  outline-offset: 3px;
+}
+
+.founder-hero-eyebrow {
+  display: flex;
+  margin-top: 2rem;
+}
+.founder-name {
+  margin-top: 1rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 6vw, 5rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  color: var(--aura-text);
+  text-wrap: balance;
+}
+.founder-headline {
+  margin-top: 1.25rem;
+  max-width: 40rem;
+  background: var(--aura-gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: var(--aura-text-lead);
+  font-weight: 500;
+  line-height: 1.6;
+}
+.founder-location {
+  display: inline-flex;
+  margin-top: 1rem;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.875rem;
+  color: var(--aura-text-subtle);
+}
+.founder-location svg {
+  width: 1rem;
+  height: 1rem;
+  color: var(--aura-blue-300);
+}
+.founder-summary {
+  margin-top: 1.5rem;
+  max-width: 62ch;
+  font-size: var(--aura-text-body);
+  line-height: 1.8;
+  color: var(--aura-text-muted);
+}
+.founder-actions {
+  display: flex;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.founder-actions svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* portrait */
+.founder-portrait {
+  position: relative;
+  margin-inline: auto;
+  max-width: 26rem;
+  overflow: hidden;
+  border-radius: var(--aura-radius-xl);
+  padding: 0.6rem;
+  box-shadow:
+    var(--aura-shadow-card),
+    0 0 80px -20px rgb(124 58 237 / 0.45);
+  transform: perspective(1000px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 600ms var(--aura-ease);
+}
+.founder-portrait img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: calc(var(--aura-radius-xl) - 0.5rem);
+}
+.founder-portrait-badge {
+  position: absolute;
+  inset-inline: 1.4rem;
+  bottom: 1.4rem;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  border: 1px solid var(--aura-hairline);
+  border-radius: var(--aura-radius-md);
+  background: var(--aura-glass-fill-strong);
+  -webkit-backdrop-filter: blur(var(--aura-blur-md));
+  backdrop-filter: blur(var(--aura-blur-md));
+  padding: 0.85rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--aura-text);
+}
+.founder-portrait-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 0 4px rgb(52 211 153 / 0.18);
+}
+
+/* stats */
+.founder-stats {
+  grid-area: stats;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  animation: aura-fade-up 900ms 240ms var(--aura-ease) both;
+}
+.founder-stat {
+  display: grid;
+  gap: 0.35rem;
+  border-radius: var(--aura-radius-lg);
+  padding: 1.25rem 1.35rem;
+}
+.founder-stat svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  color: var(--aura-violet-300);
+}
+.founder-stat dd {
+  margin-top: 0.4rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--aura-text);
+}
+.founder-stat dt {
+  font-size: 0.8rem;
+  color: var(--aura-text-subtle);
+}
+
+/* ------------------------------------------------------- shared content */
+
+.founder-section .aura-section-inner > * + * {
+  margin-top: var(--aura-stack-lg);
+}
+.founder-page .aura-card {
+  height: 100%;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+}
+.founder-card-title {
+  margin-top: 1rem;
+  font-family: var(--font-display);
+  font-size: var(--aura-text-h3);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--aura-text);
+}
+.founder-meta {
+  display: flex;
+  margin-top: 0.5rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--aura-blue-300);
+}
+.founder-meta span {
+  color: var(--aura-text-subtle);
+}
+.founder-org {
+  margin-top: 0.4rem;
+  font-weight: 500;
+  color: var(--aura-violet-300);
+}
+.founder-body {
+  margin-top: 1rem;
+  font-size: var(--aura-text-body);
+  line-height: 1.75;
+  color: var(--aura-text-muted);
+}
+
+.founder-checks {
+  display: grid;
+  margin-top: 1.25rem;
+  gap: 0.7rem;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--aura-text-muted);
+}
+.founder-checks li {
+  position: relative;
+  padding-inline-start: 1.4rem;
+}
+.founder-checks li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.62em;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--aura-gradient);
+  box-shadow: 0 0 10px rgb(124 58 237 / 0.6);
+}
+.founder-checks-sm {
+  gap: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.founder-chips {
+  display: flex;
+  margin-top: 1.25rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.founder-chips li {
+  border: 1px solid var(--aura-hairline);
+  border-radius: var(--aura-radius-pill);
+  background: rgb(255 255 255 / 0.04);
+  padding: 0.45rem 0.85rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--aura-text);
+  transition:
+    border-color 300ms var(--aura-ease),
+    background 300ms var(--aura-ease);
+}
+.founder-chips li:hover {
+  border-color: rgb(167 139 250 / 0.45);
+  background: rgb(124 58 237 / 0.14);
+}
+.founder-chips-sm li {
+  padding: 0.35rem 0.7rem;
+  font-size: 0.78rem;
+}
+
+/* ------------------------------------------------------------ role */
+
+.founder-role-grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr);
+  align-items: stretch;
+}
+.founder-role-grid > div {
+  height: 100%;
+}
+
+/* ---------------------------------------------------------- projects */
+
+.founder-projects {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.founder-project {
+  display: flex;
+  flex-direction: column;
+}
+.founder-project-index {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--aura-violet-300);
+}
+.founder-project-name {
+  margin-top: 0.75rem;
+  font-family: var(--font-display);
+  font-size: var(--aura-text-h3);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--aura-text);
+}
+.founder-project .aura-tags {
+  margin-top: 1.25rem;
+}
+.founder-outcomes {
+  display: flex;
+  margin-top: 1.25rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.founder-outcomes li {
+  border: 1px solid rgb(167 139 250 / 0.35);
+  border-radius: var(--aura-radius-pill);
+  background: rgb(124 58 237 / 0.14);
+  padding: 0.35rem 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--aura-violet-300);
+}
+.founder-project-link {
+  margin-top: auto;
+  padding-top: 1.5rem;
+}
+
+/* ------------------------------------------------ experience + skills */
+
+.founder-split {
+  display: grid;
+  gap: clamp(4rem, 8vw, 6rem);
+}
+.founder-split .founder-timeline {
+  max-width: 52rem;
+}
+.founder-split .aura-section-head {
+  margin-bottom: 2rem;
+}
+.founder-timeline {
+  position: relative;
+  display: grid;
+  gap: 2.25rem;
+  padding-inline-start: 1.75rem;
+}
+.founder-timeline::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0.3rem;
+  top: 0.4rem;
+  bottom: 0.4rem;
+  width: 1px;
+  background: linear-gradient(180deg, var(--aura-violet), var(--aura-blue) 60%, transparent);
+}
+.founder-timeline li {
+  position: relative;
+}
+.founder-timeline-dot {
+  position: absolute;
+  inset-inline-start: -1.75rem;
+  top: 0.3rem;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background: var(--aura-navy-950);
+  box-shadow:
+    0 0 0 2px var(--aura-violet-400),
+    0 0 14px rgb(124 58 237 / 0.7);
+}
+.founder-timeline-period {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--aura-blue-300);
+}
+.founder-timeline-title {
+  margin-top: 0.4rem;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--aura-text);
+}
+.founder-timeline-org {
+  display: flex;
+  margin-top: 0.3rem;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  font-size: 0.875rem;
+  color: var(--aura-violet-300);
+}
+.founder-timeline-org span {
+  color: var(--aura-text-subtle);
+}
+
+.founder-toolkit {
+  columns: 3 18rem;
+  column-gap: 1rem;
+}
+.founder-toolkit > .aura-card-slot {
+  margin-bottom: 1rem;
+  break-inside: avoid;
+}
+.founder-page .founder-toolkit .aura-card,
+.founder-page .founder-certs .aura-card {
+  height: auto;
+}
+.founder-toolkit-card h3,
+.founder-cert h3,
+.founder-volunteer-item h3 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--aura-text);
+}
+.founder-page .founder-toolkit-card {
+  padding: 1.35rem;
+}
+
+/* --------------------------------------------------------- credentials */
+
+.founder-credentials {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.founder-learning {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+  align-items: start;
+}
+.founder-subhead {
+  display: flex;
+  margin-bottom: 1.25rem;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--aura-text);
+}
+.founder-subhead svg {
+  color: var(--aura-violet-300);
+}
+.founder-certs {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+.founder-aside {
+  display: grid;
+  gap: 1.25rem;
+}
+.founder-languages dl {
+  display: grid;
+  margin-top: 1rem;
+}
+.founder-languages dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid var(--aura-hairline);
+  padding: 0.8rem 0;
+  font-size: 0.9rem;
+}
+.founder-languages dl > div:last-child {
+  border-bottom: 0;
+}
+.founder-languages dt {
+  font-weight: 600;
+  color: var(--aura-text);
+}
+.founder-languages dd {
+  text-align: end;
+  color: var(--aura-text-subtle);
+}
+.founder-volunteer-item + .founder-volunteer-item {
+  margin-top: 1.25rem;
+  border-top: 1px solid var(--aura-hairline);
+  padding-top: 1.25rem;
+}
+.founder-volunteer-item:first-of-type {
+  margin-top: 1rem;
+}
+
+/* ------------------------------------------------------------ responsive */
+
+@media (max-width: 1023px) {
+  .founder-hero-inner {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "visual"
+      "copy"
+      "stats";
+  }
+  .founder-portrait {
+    max-width: 22rem;
+  }
+  .founder-role-grid,
+  .founder-split,
+  .founder-learning {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 767px) {
+  .founder-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .founder-projects,
+  .founder-credentials,
+  .founder-certs {
+    grid-template-columns: 1fr;
+  }
+  .founder-actions .aura-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .founder-hero-copy,
+  .founder-hero-visual,
+  .founder-stats {
+    animation: none;
+  }
+  .founder-portrait {
+    transform: none;
+  }
+}
+
+/* Keep the back link on its own line in every direction. */
+.founder-hero-copy .founder-back {
+  display: flex;
+  width: fit-content;
+}
