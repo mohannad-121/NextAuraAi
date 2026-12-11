@@ -33,26 +33,26 @@
   background:
     linear-gradient(
       90deg,
-      rgb(19 18 17 / 0.68) 0%,
-      rgb(19 18 17 / 0.44) 38%,
-      rgb(19 18 17 / 0.1) 66%,
-      rgb(19 18 17 / 0.16) 100%
+      rgb(5 13 31 / 0.68) 0%,
+      rgb(5 13 31 / 0.44) 38%,
+      rgb(5 13 31 / 0.1) 66%,
+      rgb(5 13 31 / 0.16) 100%
     ),
     linear-gradient(
       180deg,
-      #0f0e0c 0%,
-      rgb(15 14 12 / 0.16) 12%,
-      rgb(15 14 12 / 0.05) 69%,
-      #1a1916 100%
+      #050a16 0%,
+      rgb(5 10 22 / 0.16) 12%,
+      rgb(5 10 22 / 0.05) 69%,
+      #091427 100%
     );
 }
 
 .customer-reviews-vignette {
   z-index: 2;
   background:
-    radial-gradient(circle at 18% 20%, rgb(231 117 64 / 0.15), transparent 28%),
-    radial-gradient(circle at 74% 42%, rgb(232 123 72 / 0.08), transparent 32%),
-    radial-gradient(ellipse at center, transparent 58%, rgb(15 14 12 / 0.3) 100%);
+    radial-gradient(circle at 18% 20%, rgb(124 58 237 / 0.15), transparent 28%),
+    radial-gradient(circle at 74% 42%, rgb(56 189 248 / 0.08), transparent 32%),
+    radial-gradient(ellipse at center, transparent 58%, rgb(3 9 24 / 0.3) 100%);
 }
 
 .customer-reviews-container {
@@ -62,22 +62,22 @@
 .customer-reviews-intro {
   max-width: 43rem;
   padding: clamp(1.25rem, 2.5vw, 2rem);
-  border-inline-start: 1px solid rgb(238 153 114 / 0.34);
+  border-inline-start: 1px solid rgb(103 232 249 / 0.34);
   border-radius: 0 1.5rem 1.5rem 0;
-  background: linear-gradient(110deg, rgb(19 18 17 / 0.78), rgb(19 18 17 / 0.3) 72%, transparent);
+  background: linear-gradient(110deg, rgb(5 13 31 / 0.78), rgb(5 13 31 / 0.3) 72%, transparent);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
 
 [dir="rtl"] .customer-reviews-intro {
   border-radius: 1.5rem 0 0 1.5rem;
-  background: linear-gradient(250deg, rgb(19 18 17 / 0.78), rgb(19 18 17 / 0.3) 72%, transparent);
+  background: linear-gradient(250deg, rgb(5 13 31 / 0.78), rgb(5 13 31 / 0.3) 72%, transparent);
 }
 
 .customer-reviews-intro h2 {
   max-width: 42rem;
   margin-top: 1rem;
-  color: #ffffff;
+  color: #fff;
   font-size: clamp(2.35rem, 5vw, 4.45rem);
   font-weight: 650;
   line-height: 1.02;
@@ -87,7 +87,7 @@
 .customer-reviews-intro > p {
   max-width: 39rem;
   margin-top: 1.35rem;
-  color: rgb(231 215 208 / 0.94);
+  color: rgb(226 232 240 / 0.94);
   font-size: clamp(1rem, 1.5vw, 1.1rem);
   line-height: 1.8;
 }
@@ -99,12 +99,12 @@
   gap: 0.9rem;
   margin-top: 1.6rem;
   padding: 0.75rem 1rem;
-  border: 1px solid rgb(184 159 148 / 0.28);
+  border: 1px solid rgb(148 163 184 / 0.28);
   border-radius: 1rem;
-  background: rgb(23 22 19 / 0.88);
+  background: rgb(7 16 35 / 0.88);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.08),
-    0 16px 35px rgb(14 13 12 / 0.22);
+    0 16px 35px rgb(2 6 23 / 0.22);
 }
 
 .customer-reviews-summary-icon {
@@ -129,7 +129,7 @@
 
 .customer-reviews-summary small {
   display: block;
-  color: #b89f94;
+  color: #94a3b8;
   font-size: 0.72rem;
   font-weight: 650;
 }
@@ -137,14 +137,14 @@
 .customer-reviews-summary strong {
   display: block;
   margin-top: 0.15rem;
-  color: #ffffff;
+  color: #fff;
   font-size: 1rem;
 }
 
 .customer-reviews-summary-count {
   padding-inline-start: 0.9rem;
-  border-inline-start: 1px solid rgb(184 159 148 / 0.22);
-  color: #e1d2cb;
+  border-inline-start: 1px solid rgb(148 163 184 / 0.22);
+  color: #cbd5e1;
   font-size: 0.82rem;
   line-height: 1.45;
 }
@@ -159,12 +159,12 @@
 
 .customer-review-form,
 .customer-review-list-panel {
-  border: 1px solid rgb(184 159 148 / 0.25);
+  border: 1px solid rgb(148 163 184 / 0.25);
   border-radius: clamp(1.25rem, 2vw, 1.65rem);
-  background: rgb(23 22 19 / 0.91);
+  background: rgb(7 16 35 / 0.91);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.08),
-    0 28px 70px rgb(14 13 12 / 0.35);
+    0 28px 70px rgb(2 6 23 / 0.35);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
 }
@@ -178,7 +178,7 @@
   align-items: flex-start;
   gap: 0.85rem;
   padding-bottom: 1.25rem;
-  border-bottom: 1px solid rgb(184 159 148 / 0.16);
+  border-bottom: 1px solid rgb(148 163 184 / 0.16);
 }
 
 .customer-review-panel-icon {
@@ -187,10 +187,10 @@
   height: 2.75rem;
   flex: 0 0 2.75rem;
   place-items: center;
-  border: 1px solid rgb(232 123 72 / 0.3);
+  border: 1px solid rgb(56 189 248 / 0.3);
   border-radius: 0.85rem;
-  background: rgb(220 88 27 / 0.11);
-  color: #ee9972;
+  background: rgb(14 165 233 / 0.11);
+  color: #67e8f9;
 }
 
 .customer-review-panel-icon svg {
@@ -199,7 +199,7 @@
 
 .customer-review-panel-heading h3,
 .customer-review-list-heading h3 {
-  color: #ffffff;
+  color: #fff;
   font-size: clamp(1.2rem, 2vw, 1.45rem);
   font-weight: 650;
   line-height: 1.25;
@@ -207,7 +207,7 @@
 
 .customer-review-panel-heading p {
   margin-top: 0.4rem;
-  color: #d1b9ae;
+  color: #aebdd1;
   font-size: 0.86rem;
   line-height: 1.6;
 }
@@ -222,14 +222,14 @@
 .customer-review-rating-field legend {
   display: block;
   margin-bottom: 0.55rem;
-  color: #fbfaf9;
+  color: #f8fafc;
   font-size: 0.84rem;
   font-weight: 650;
 }
 
 .customer-review-field label small {
   margin-inline-start: 0.35rem;
-  color: #b89f94;
+  color: #94a3b8;
   font-size: 0.72rem;
   font-weight: 500;
 }
@@ -239,10 +239,10 @@
   display: block;
   width: 100%;
   min-height: 3rem;
-  border: 1px solid rgb(184 159 148 / 0.28);
+  border: 1px solid rgb(148 163 184 / 0.28);
   border-radius: 0.85rem;
-  background: rgb(15 14 13 / 0.84);
-  color: #fbfaf9;
+  background: rgb(3 10 25 / 0.84);
+  color: #f8fafc;
   font-size: 0.92rem;
   line-height: 1.55;
   transition:
@@ -263,27 +263,27 @@
 
 .customer-review-field input::placeholder,
 .customer-review-field textarea::placeholder {
-  color: #a78e82;
+  color: #8291a7;
 }
 
 .customer-review-field input:hover,
 .customer-review-field textarea:hover {
-  border-color: rgb(184 159 148 / 0.45);
+  border-color: rgb(148 163 184 / 0.45);
 }
 
 .customer-review-field input:focus,
 .customer-review-field textarea:focus {
-  border-color: rgb(232 123 72 / 0.76);
+  border-color: rgb(56 189 248 / 0.76);
   outline: none;
-  background: rgb(15 14 13 / 0.96);
-  box-shadow: 0 0 0 3px rgb(232 123 72 / 0.13);
+  background: rgb(3 10 25 / 0.96);
+  box-shadow: 0 0 0 3px rgb(56 189 248 / 0.13);
 }
 
 .customer-review-character-count {
   position: absolute;
   inset-inline-end: 0.8rem;
   bottom: 0.55rem;
-  color: #b89f94;
+  color: #94a3b8;
   font-size: 0.7rem;
   pointer-events: none;
 }
@@ -308,7 +308,7 @@
   place-items: center;
   border: 1px solid transparent;
   border-radius: 0.75rem;
-  color: #8b7064;
+  color: #64748b;
   cursor: pointer;
   transition:
     color 180ms ease,
@@ -324,7 +324,7 @@
 }
 
 .customer-review-star-input label:has(input:focus-visible) {
-  outline: 2px solid #ee9972;
+  outline: 2px solid #67e8f9;
   outline-offset: 2px;
 }
 
@@ -351,7 +351,7 @@
 .customer-review-rating-value {
   min-width: 7.5rem;
   margin-inline-start: 0.55rem;
-  color: #e1d2cb;
+  color: #cbd5e1;
   font-size: 0.78rem;
 }
 
@@ -405,16 +405,16 @@
 .customer-review-submit {
   width: 100%;
   margin-top: 1.25rem;
-  border: 1px solid rgb(238 153 114 / 0.52);
+  border: 1px solid rgb(103 232 249 / 0.52);
   padding: 0.72rem 1.1rem;
-  background: linear-gradient(135deg, #e77540, #e5662b 58%, #a64214);
-  color: #ffffff;
-  box-shadow: 0 12px 30px rgb(229 102 43 / 0.25);
+  background: linear-gradient(135deg, #7c3aed, #2563eb 58%, #0891b2);
+  color: #fff;
+  box-shadow: 0 12px 30px rgb(37 99 235 / 0.25);
 }
 
 .customer-review-submit:hover:not(:disabled) {
-  border-color: rgb(245 195 172 / 0.85);
-  box-shadow: 0 15px 36px rgb(229 102 43 / 0.34);
+  border-color: rgb(165 243 252 / 0.85);
+  box-shadow: 0 15px 36px rgb(37 99 235 / 0.34);
 }
 
 .customer-review-submit:disabled,
@@ -439,7 +439,7 @@
   align-items: flex-start;
   gap: 0.45rem;
   margin-top: 0.75rem;
-  color: #e1d2cb;
+  color: #cbd5e1;
   font-size: 0.78rem;
   line-height: 1.5;
 }
@@ -463,12 +463,12 @@
   flex-direction: column;
   max-height: 640px;
   padding: clamp(1.2rem, 2.4vw, 1.85rem);
-  border: 1px solid rgb(184 159 148 / 0.25);
+  border: 1px solid rgb(148 163 184 / 0.25);
   border-radius: clamp(1.25rem, 2vw, 1.65rem);
-  background: rgb(23 22 19 / 0.91);
+  background: rgb(7 16 35 / 0.91);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.08),
-    0 28px 70px rgb(14 13 12 / 0.35);
+    0 28px 70px rgb(2 6 23 / 0.35);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   overflow: hidden;
@@ -477,7 +477,7 @@
 .customer-review-list-header {
   flex-shrink: 0;
   padding-bottom: 0.75rem;
-  border-bottom: 1px solid rgb(184 159 148 / 0.16);
+  border-bottom: 1px solid rgb(148 163 184 / 0.16);
 }
 
 .customer-review-list-heading {
@@ -490,14 +490,14 @@
 .customer-review-list-heading small {
   display: block;
   margin-bottom: 0.35rem;
-  color: #b89f94;
+  color: #94a3b8;
   font-size: 0.72rem;
 }
 
 .customer-review-list-heading > svg {
   width: 1.75rem;
   height: 1.75rem;
-  color: rgb(238 153 114 / 0.68);
+  color: rgb(103 232 249 / 0.68);
 }
 
 .customer-review-toolbar {
@@ -522,10 +522,10 @@
   gap: 0.35rem;
   min-height: 1.85rem;
   padding: 0.22rem 0.6rem;
-  border: 1px solid rgb(184 159 148 / 0.2);
+  border: 1px solid rgb(148 163 184 / 0.2);
   border-radius: 999px;
-  background: rgb(31 29 26 / 0.65);
-  color: #b89f94;
+  background: rgb(15 23 42 / 0.65);
+  color: #94a3b8;
   font-size: 0.73rem;
   font-weight: 600;
   cursor: pointer;
@@ -534,16 +534,16 @@
 }
 
 .customer-review-chip:hover {
-  border-color: rgb(232 123 72 / 0.45);
-  background: rgb(220 88 27 / 0.12);
-  color: #ffffff;
+  border-color: rgb(56 189 248 / 0.45);
+  background: rgb(14 165 233 / 0.12);
+  color: #fff;
 }
 
 .customer-review-chip.is-active {
-  border-color: rgb(232 123 72 / 0.8);
-  background: linear-gradient(135deg, rgb(220 88 27 / 0.25), rgb(231 117 64 / 0.25));
-  color: #ffffff;
-  box-shadow: 0 0 14px rgb(232 123 72 / 0.22);
+  border-color: rgb(56 189 248 / 0.8);
+  background: linear-gradient(135deg, rgb(14 165 233 / 0.25), rgb(124 58 237 / 0.25));
+  color: #fff;
+  box-shadow: 0 0 14px rgb(56 189 248 / 0.22);
 }
 
 .customer-review-chip-count {
@@ -559,8 +559,8 @@
 }
 
 .customer-review-chip.is-active .customer-review-chip-count {
-  background: rgb(232 123 72 / 0.3);
-  color: #ffffff;
+  background: rgb(56 189 248 / 0.3);
+  color: #fff;
 }
 
 .customer-review-sort {
@@ -573,7 +573,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  color: #b89f94;
+  color: #94a3b8;
   font-size: 0.73rem;
   font-weight: 600;
   white-space: nowrap;
@@ -582,7 +582,7 @@
 .customer-review-sort-icon {
   width: 0.85rem;
   height: 0.85rem;
-  color: #ee9972;
+  color: #67e8f9;
 }
 
 .customer-review-sort-select-wrapper {
@@ -590,11 +590,11 @@
 }
 
 .customer-review-sort-select {
-  border: 1px solid rgb(184 159 148 / 0.25);
+  border: 1px solid rgb(148 163 184 / 0.25);
   border-radius: 0.55rem;
   padding: 0.28rem 0.65rem;
-  background: rgb(15 14 13 / 0.9);
-  color: #fbfaf9;
+  background: rgb(3 10 25 / 0.9);
+  color: #f8fafc;
   font-size: 0.74rem;
   font-weight: 600;
   cursor: pointer;
@@ -606,8 +606,8 @@
 
 .customer-review-sort-select:hover,
 .customer-review-sort-select:focus {
-  border-color: rgb(232 123 72 / 0.65);
-  box-shadow: 0 0 0 2px rgb(232 123 72 / 0.15);
+  border-color: rgb(56 189 248 / 0.65);
+  box-shadow: 0 0 0 2px rgb(56 189 248 / 0.15);
 }
 
 .customer-review-cards-scroll {
@@ -618,7 +618,7 @@
   margin-top: 0.85rem;
   padding-inline-end: 0.4rem;
   scrollbar-width: thin;
-  scrollbar-color: rgb(232 123 72 / 0.4) rgb(31 29 26 / 0.5);
+  scrollbar-color: rgb(56 189 248 / 0.4) rgb(15 23 42 / 0.5);
 }
 
 .customer-review-cards-scroll::-webkit-scrollbar {
@@ -626,17 +626,17 @@
 }
 
 .customer-review-cards-scroll::-webkit-scrollbar-track {
-  background: rgb(25 24 21 / 0.5);
+  background: rgb(8 18 38 / 0.5);
   border-radius: 999px;
 }
 
 .customer-review-cards-scroll::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, rgb(232 123 72 / 0.5), rgb(231 117 64 / 0.5));
+  background: linear-gradient(180deg, rgb(56 189 248 / 0.5), rgb(124 58 237 / 0.5));
   border-radius: 999px;
 }
 
 .customer-review-cards-scroll::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, rgb(232 123 72 / 0.85), rgb(231 117 64 / 0.85));
+  background: linear-gradient(180deg, rgb(56 189 248 / 0.85), rgb(124 58 237 / 0.85));
 }
 
 .customer-review-cards,
@@ -647,12 +647,12 @@
 
 .customer-review-card {
   padding: clamp(0.95rem, 1.8vw, 1.2rem);
-  border: 1px solid rgb(184 159 148 / 0.18);
+  border: 1px solid rgb(148 163 184 / 0.18);
   border-radius: 1rem;
-  background: linear-gradient(160deg, rgb(30 29 26 / 0.82), rgb(18 17 15 / 0.9));
+  background: linear-gradient(160deg, rgb(10 21 46 / 0.82), rgb(5 12 28 / 0.9));
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.05),
-    0 10px 24px rgb(14 13 12 / 0.22);
+    0 10px 24px rgb(2 6 23 / 0.22);
   transition:
     transform 180ms ease,
     border-color 180ms ease,
@@ -660,10 +660,10 @@
 }
 
 .customer-review-card:hover {
-  border-color: rgb(232 123 72 / 0.35);
+  border-color: rgb(56 189 248 / 0.35);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.08),
-    0 14px 32px rgb(14 13 12 / 0.32);
+    0 14px 32px rgb(2 6 23 / 0.32);
 }
 
 .customer-review-card-topline {
@@ -687,18 +687,18 @@
   height: 2.35rem;
   flex: 0 0 2.35rem;
   border-radius: 999px;
-  background: linear-gradient(135deg, rgb(231 117 64 / 0.35), rgb(229 102 43 / 0.35));
-  border: 1px solid rgb(238 153 114 / 0.35);
-  color: #ffffff;
+  background: linear-gradient(135deg, rgb(124 58 237 / 0.35), rgb(37 99 235 / 0.35));
+  border: 1px solid rgb(103 232 249 / 0.35);
+  color: #fff;
   font-size: 0.85rem;
   font-weight: 700;
-  box-shadow: 0 0 10px rgb(232 123 72 / 0.15);
+  box-shadow: 0 0 10px rgb(56 189 248 / 0.15);
 }
 
 .customer-review-card-avatar svg {
   width: 1.15rem;
   height: 1.15rem;
-  color: #ee9972;
+  color: #67e8f9;
 }
 
 .customer-review-card-meta {
@@ -707,7 +707,7 @@
 
 .customer-review-card-name {
   display: block;
-  color: #ffffff;
+  color: #fff;
   font-size: 0.88rem;
   font-weight: 650;
   white-space: nowrap;
@@ -718,7 +718,7 @@
 .customer-review-card-date {
   display: block;
   margin-top: 0.15rem;
-  color: #b89f94;
+  color: #94a3b8;
   font-size: 0.69rem;
 }
 
@@ -736,7 +736,7 @@
 .customer-review-card-stars {
   display: flex;
   gap: 0.1rem;
-  color: #8b7064;
+  color: #64748b;
 }
 
 .customer-review-card-stars svg {
@@ -761,7 +761,7 @@
 }
 
 .customer-review-card-body p {
-  color: #edd5c9;
+  color: #dbe5f3;
   font-size: 0.86rem;
   line-height: 1.68;
   overflow-wrap: anywhere;
@@ -777,7 +777,7 @@
 .customer-review-replies {
   margin-top: 0.85rem;
   padding-top: 0.75rem;
-  border-top: 1px solid rgb(184 159 148 / 0.14);
+  border-top: 1px solid rgb(148 163 184 / 0.14);
 }
 
 .customer-review-replies-actions {
@@ -794,10 +794,10 @@
   gap: 0.4rem;
   min-height: 2rem;
   padding: 0.25rem 0.65rem;
-  border: 1px solid rgb(231 117 64 / 0.82);
+  border: 1px solid rgb(124 58 237 / 0.82);
   border-radius: 999px;
-  background: rgb(235 141 97 / 0.3);
-  color: #161513;
+  background: rgb(168 85 247 / 0.3);
+  color: #111318;
   font-size: 0.73rem;
   font-weight: 650;
   cursor: pointer;
@@ -805,9 +805,9 @@
 }
 
 .customer-review-replies-toggle:hover {
-  border-color: rgb(217 96 40 / 0.95);
-  background: rgb(235 141 97 / 0.42);
-  color: #060606;
+  border-color: rgb(109 40 217 / 0.95);
+  background: rgb(168 85 247 / 0.42);
+  color: #050507;
 }
 
 .customer-review-replies-chevron {
@@ -825,24 +825,24 @@
   gap: 0.55rem;
   margin-top: 0.75rem;
   padding-inline-start: 0.75rem;
-  border-inline-start: 2px solid rgb(231 117 64 / 0.45);
+  border-inline-start: 2px solid rgb(124 58 237 / 0.45);
 }
 
 [dir="rtl"] .customer-review-replies-thread {
   padding-inline-start: 0.75rem;
-  border-inline-start: 2px solid rgb(231 117 64 / 0.45);
+  border-inline-start: 2px solid rgb(124 58 237 / 0.45);
 }
 
 .customer-review-reply {
   padding: 0.65rem 0.8rem;
   border-radius: 0.65rem;
-  background: rgb(31 29 26 / 0.68);
-  border: 1px solid rgb(184 159 148 / 0.12);
+  background: rgb(15 23 42 / 0.68);
+  border: 1px solid rgb(148 163 184 / 0.12);
 }
 
 .customer-review-reply.is-team {
-  background: linear-gradient(135deg, rgb(235 141 97 / 0.22), rgb(232 123 73 / 0.2));
-  border-color: rgb(231 117 64 / 0.58);
+  background: linear-gradient(135deg, rgb(168 85 247 / 0.22), rgb(59 130 246 / 0.2));
+  border-color: rgb(124 58 237 / 0.58);
 }
 
 .customer-review-reply-topline {
@@ -859,15 +859,15 @@
 }
 
 .customer-review-reply-author strong {
-  color: #161513;
+  color: #111318;
   font-size: 0.76rem;
 }
 
 .customer-review-reply-badge {
   padding: 0.1rem 0.4rem;
   border-radius: 4px;
-  background: linear-gradient(135deg, #e77540, #e5662b);
-  color: #ffffff;
+  background: linear-gradient(135deg, #7c3aed, #2563eb);
+  color: #fff;
   font-size: 0.62rem;
   font-weight: 700;
   text-transform: none;
@@ -876,13 +876,13 @@
 
 .customer-review-reply time {
   flex: none;
-  color: #63534b;
+  color: #4b5563;
   font-size: 0.67rem;
 }
 
 .customer-review-reply p {
   margin-top: 0.35rem;
-  color: #161513;
+  color: #111318;
   font-size: 0.8rem;
   line-height: 1.58;
   overflow-wrap: anywhere;
@@ -892,7 +892,7 @@
 .customer-review-filter-empty {
   padding: 2.5rem 1.5rem;
   text-align: center;
-  color: #b89f94;
+  color: #94a3b8;
   font-size: 0.86rem;
 }
 
@@ -902,9 +902,9 @@
   align-items: center;
   padding: 0.4rem 0.9rem;
   border-radius: 999px;
-  border: 1px solid rgb(232 123 72 / 0.4);
-  background: rgb(220 88 27 / 0.12);
-  color: #ee9972;
+  border: 1px solid rgb(56 189 248 / 0.4);
+  background: rgb(14 165 233 / 0.12);
+  color: #67e8f9;
   font-size: 0.76rem;
   font-weight: 650;
   cursor: pointer;
@@ -912,9 +912,9 @@
 }
 
 .customer-review-reset-filter:hover {
-  border-color: rgb(232 123 72 / 0.8);
-  background: rgb(220 88 27 / 0.22);
-  color: #ffffff;
+  border-color: rgb(56 189 248 / 0.8);
+  background: rgb(14 165 233 / 0.22);
+  color: #fff;
 }
 
 .customer-review-reply-toggle,
@@ -924,11 +924,11 @@
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
-  border: 1px solid rgb(238 153 114 / 0.35);
+  border: 1px solid rgb(103 232 249 / 0.35);
   border-radius: 999px;
   padding: 0.5rem 0.8rem;
-  background: rgb(220 88 27 / 0.08);
-  color: #f7d1bf;
+  background: rgb(14 165 233 / 0.08);
+  color: #bae6fd;
   font-size: 0.75rem;
   font-weight: 700;
   cursor: pointer;
@@ -940,53 +940,53 @@
 
 .customer-review-reply-toggle:hover,
 .customer-review-reply-actions button:hover:not(:disabled) {
-  border-color: rgb(238 153 114 / 0.75);
-  background: rgb(220 88 27 / 0.17);
-  color: #ffffff;
+  border-color: rgb(103 232 249 / 0.75);
+  background: rgb(14 165 233 / 0.17);
+  color: #fff;
 }
 
 .customer-review-reply-toggle {
   border-color: rgb(16 185 129 / 0.88);
   background: rgb(52 211 153 / 0.3);
-  color: #161513;
+  color: #111318;
 }
 
 .customer-review-reply-toggle:hover {
   border-color: rgb(5 150 105 / 0.98);
   background: rgb(52 211 153 / 0.44);
-  color: #060606;
+  color: #050706;
 }
 
 .customer-review-reply-form {
   display: grid;
   gap: 0.5rem;
   padding: 0.85rem;
-  border: 1px solid rgb(238 153 114 / 0.28);
+  border: 1px solid rgb(103 232 249 / 0.28);
   border-radius: 0.85rem;
-  background: rgb(15 14 13 / 0.72);
+  background: rgb(3 10 25 / 0.72);
 }
 
 .customer-review-reply-form label {
   margin-top: 0.15rem;
-  color: #e7d7d0;
+  color: #e2e8f0;
   font-size: 0.75rem;
   font-weight: 650;
 }
 
 .customer-review-reply-form label small {
   margin-inline-start: 0.25rem;
-  color: #b89f94;
+  color: #94a3b8;
   font-weight: 500;
 }
 
 .customer-review-reply-form input,
 .customer-review-reply-form textarea {
   width: 100%;
-  border: 1px solid rgb(184 159 148 / 0.28);
+  border: 1px solid rgb(148 163 184 / 0.28);
   border-radius: 0.65rem;
   padding: 0.65rem 0.75rem;
-  background: rgb(14 13 12 / 0.9);
-  color: #fbfaf9;
+  background: rgb(2 8 23 / 0.9);
+  color: #f8fafc;
   font: inherit;
   font-size: 0.8rem;
   line-height: 1.5;
@@ -998,9 +998,9 @@
 
 .customer-review-reply-form input:focus,
 .customer-review-reply-form textarea:focus {
-  border-color: rgb(238 153 114 / 0.75);
+  border-color: rgb(103 232 249 / 0.75);
   outline: none;
-  box-shadow: 0 0 0 3px rgb(232 123 72 / 0.12);
+  box-shadow: 0 0 0 3px rgb(56 189 248 / 0.12);
 }
 
 .customer-review-reply-form textarea[aria-invalid="true"] {
@@ -1016,15 +1016,15 @@
 }
 
 .customer-review-reply-actions button:first-child {
-  border-color: rgb(184 159 148 / 0.3);
+  border-color: rgb(148 163 184 / 0.3);
   background: transparent;
-  color: #e1d2cb;
+  color: #cbd5e1;
 }
 
 .customer-review-reply-actions button:last-child {
-  border-color: rgb(238 153 114 / 0.56);
-  background: linear-gradient(135deg, rgb(231 117 64 / 0.82), rgb(229 102 43 / 0.82));
-  color: #ffffff;
+  border-color: rgb(103 232 249 / 0.56);
+  background: linear-gradient(135deg, rgb(124 58 237 / 0.82), rgb(37 99 235 / 0.82));
+  color: #fff;
 }
 
 .customer-review-state {
@@ -1040,34 +1040,34 @@
 .customer-review-state > svg {
   width: 2rem;
   height: 2rem;
-  color: #b89f94;
+  color: #94a3b8;
 }
 
 .customer-review-state h4 {
-  color: #ffffff;
+  color: #fff;
   font-size: 1.05rem;
 }
 
 .customer-review-state p {
   max-width: 26rem;
-  color: #d1b9ae;
+  color: #aebdd1;
   font-size: 0.85rem;
   line-height: 1.65;
 }
 
 .customer-review-state button,
 .customer-review-load-more {
-  border: 1px solid rgb(184 159 148 / 0.3);
+  border: 1px solid rgb(148 163 184 / 0.3);
   padding: 0.65rem 1rem;
-  background: rgb(31 29 26 / 0.82);
-  color: #e7d7d0;
+  background: rgb(15 23 42 / 0.82);
+  color: #e2e8f0;
 }
 
 .customer-review-state button:hover,
 .customer-review-load-more:hover:not(:disabled) {
-  border-color: rgb(238 153 114 / 0.55);
-  background: rgb(41 39 35 / 0.9);
-  color: #ffffff;
+  border-color: rgb(103 232 249 / 0.55);
+  background: rgb(15 38 61 / 0.9);
+  color: #fff;
 }
 
 .customer-review-load-more {
@@ -1082,9 +1082,9 @@
 .customer-review-skeleton {
   min-height: 8rem;
   padding: 1.2rem;
-  border: 1px solid rgb(184 159 148 / 0.16);
+  border: 1px solid rgb(148 163 184 / 0.16);
   border-radius: 1rem;
-  background: rgb(25 24 21 / 0.8);
+  background: rgb(8 18 38 / 0.8);
 }
 
 .customer-review-skeleton span {
@@ -1094,9 +1094,9 @@
   border-radius: 999px;
   background: linear-gradient(
     90deg,
-    rgb(105 82 71 / 0.3),
-    rgb(184 159 148 / 0.38),
-    rgb(105 82 71 / 0.3)
+    rgb(71 85 105 / 0.3),
+    rgb(148 163 184 / 0.38),
+    rgb(71 85 105 / 0.3)
   );
   background-size: 180% 100%;
   animation: customer-review-shimmer 1.4s ease-in-out infinite;
@@ -1134,13 +1134,13 @@
 
   .customer-reviews-backdrop-overlay {
     background:
-      linear-gradient(90deg, rgb(19 18 17 / 0.6), rgb(19 18 17 / 0.18) 72%, rgb(19 18 17 / 0.28)),
+      linear-gradient(90deg, rgb(5 13 31 / 0.6), rgb(5 13 31 / 0.18) 72%, rgb(5 13 31 / 0.28)),
       linear-gradient(
         180deg,
-        #0f0e0c 0%,
-        rgb(15 14 12 / 0.12) 13%,
-        rgb(15 14 12 / 0.12) 68%,
-        #1a1916 100%
+        #050a16 0%,
+        rgb(5 10 22 / 0.12) 13%,
+        rgb(5 10 22 / 0.12) 68%,
+        #091427 100%
       );
   }
 
@@ -1165,13 +1165,13 @@
 
   .customer-reviews-backdrop-overlay {
     background:
-      linear-gradient(90deg, rgb(19 18 17 / 0.62), rgb(19 18 17 / 0.3)),
+      linear-gradient(90deg, rgb(5 13 31 / 0.62), rgb(5 13 31 / 0.3)),
       linear-gradient(
         180deg,
-        #0f0e0c 0%,
-        rgb(15 14 12 / 0.14) 12%,
-        rgb(15 14 12 / 0.2) 66%,
-        #1a1916 100%
+        #050a16 0%,
+        rgb(5 10 22 / 0.14) 12%,
+        rgb(5 10 22 / 0.2) 66%,
+        #091427 100%
       );
   }
 
@@ -1193,7 +1193,7 @@
     width: 100%;
     padding-block-start: 0.65rem;
     padding-inline-start: 0;
-    border-block-start: 1px solid rgb(184 159 148 / 0.22);
+    border-block-start: 1px solid rgb(148 163 184 / 0.22);
     border-inline-start: 0;
   }
 
