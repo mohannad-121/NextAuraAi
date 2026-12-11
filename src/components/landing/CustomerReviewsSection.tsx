@@ -25,6 +25,7 @@ import { homepageContent } from "@/i18n/homepageContent";
 import { useLanguage } from "@/i18n/translations";
 import { getAnonymousVisitorId } from "@/lib/anonymousVisitor";
 import { getSupabaseClient, logSupabaseError } from "@/lib/supabase";
+import { AuraStarfield } from "@/components/aura/AuraStarfield";
 import "./customer-reviews.css";
 
 type SortOption = "newest" | "highest" | "lowest";
@@ -426,16 +427,16 @@ export function CustomerReviewsSection() {
   };
 
   const activeRating = previewRating || rating;
+  // Until someone has left a review there is nothing to list: show only the form.
+  const hasPublicReviews = totalCount > 0 && reviews.length > 0;
+  const showList = loading || reviews.length > 0;
   const summaryLabel = totalCount
     ? formatCopy(copy.reviewCount, { count: new Intl.NumberFormat(locale).format(totalCount) })
     : copy.noRatings;
 
   return (
-    <section className="customer-reviews-section relative" dir={dir}>
-      <div
-        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_50%_40%,rgb(124_58_237_/_0.15),transparent_60%)]"
-        aria-hidden="true"
-      />
+    <section className="customer-reviews-section aura-reviews aura-surface" dir={dir}>
+      <AuraStarfield density={0.6} />
 
       <div className="homepage-container customer-reviews-container">
         <motion.header
@@ -448,32 +449,35 @@ export function CustomerReviewsSection() {
           <div className="section-eyebrow">{copy.eyebrow}</div>
           <h2>{copy.title}</h2>
           <p>{copy.body}</p>
-          <div className="customer-reviews-summary" aria-live="polite">
-            <span className="customer-reviews-summary-icon" aria-hidden="true">
-              <Star />
-            </span>
-            <span>
-              <small>{copy.averageRating}</small>
-              <strong>
-                {totalCount
-                  ? formatCopy(copy.outOfFive, {
-                      rating: numberFormatter.format(averageRating),
-                    })
-                  : copy.noRatings}
-              </strong>
-            </span>
-            <span className="customer-reviews-summary-count">{summaryLabel}</span>
-          </div>
+          {hasPublicReviews ? (
+            <div className="customer-reviews-summary" aria-live="polite">
+              <span className="customer-reviews-summary-icon" aria-hidden="true">
+                <Star />
+              </span>
+              <span>
+                <small>{copy.averageRating}</small>
+                <strong>
+                  {totalCount
+                    ? formatCopy(copy.outOfFive, {
+                        rating: numberFormatter.format(averageRating),
+                      })
+                    : copy.noRatings}
+                </strong>
+              </span>
+              <span className="customer-reviews-summary-count">{summaryLabel}</span>
+            </div>
+          ) : null}
         </motion.header>
 
         <motion.div
           className="customer-reviews-workspace"
+          data-form-only={showList ? undefined : ""}
           initial={reduceMotion ? false : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.18 }}
           transition={{ duration: reduceMotion ? 0 : 0.46, delay: reduceMotion ? 0 : 0.05 }}
         >
-          <form className="customer-review-form" onSubmit={submitReview} noValidate>
+          <form className="customer-review-form aura-glass" onSubmit={submitReview} noValidate>
             <div className="customer-review-panel-heading">
               <span className="customer-review-panel-icon" aria-hidden="true">
                 <MessageSquareText />
@@ -639,155 +643,157 @@ export function CustomerReviewsSection() {
             </div>
           </form>
 
-          <section
-            className="customer-review-list-panel"
-            aria-labelledby="customer-reviews-list-title"
-          >
-            <div className="customer-review-list-header">
-              <div className="customer-review-list-heading">
-                <span>
-                  <small>{summaryLabel}</small>
-                  <h3 id="customer-reviews-list-title">{copy.newest}</h3>
-                </span>
-                <Quote aria-hidden="true" />
-              </div>
+          {showList ? (
+            <section
+              className="customer-review-list-panel aura-glass"
+              aria-labelledby="customer-reviews-list-title"
+            >
+              <div className="customer-review-list-header">
+                <div className="customer-review-list-heading">
+                  <span>
+                    <small>{summaryLabel}</small>
+                    <h3 id="customer-reviews-list-title">{copy.newest}</h3>
+                  </span>
+                  <Quote aria-hidden="true" />
+                </div>
 
-              {reviews.length > 0 ? (
-                <div className="customer-review-toolbar">
-                  <div
-                    className="customer-review-filters"
-                    role="group"
-                    aria-label="Filter reviews by rating"
-                  >
-                    <button
-                      type="button"
-                      className={`customer-review-chip ${starFilter === null ? "is-active" : ""}`}
-                      onClick={() => setStarFilter(null)}
+                {reviews.length > 0 ? (
+                  <div className="customer-review-toolbar">
+                    <div
+                      className="customer-review-filters"
+                      role="group"
+                      aria-label="Filter reviews by rating"
                     >
-                      <span>{copy.filterAll}</span>
-                      <span className="customer-review-chip-count">{reviews.length}</span>
-                    </button>
-                    {STAR_VALUES.slice()
-                      .reverse()
-                      .map((value) => {
-                        const count = starCounts[value] || 0;
-                        if (count === 0 && starFilter !== value) return null;
-                        return (
-                          <button
-                            key={value}
-                            type="button"
-                            className={`customer-review-chip ${starFilter === value ? "is-active" : ""}`}
-                            onClick={() => setStarFilter(starFilter === value ? null : value)}
-                          >
-                            <span className="customer-review-chip-stars">{value}★</span>
-                            <span className="customer-review-chip-count">{count}</span>
-                          </button>
-                        );
-                      })}
-                  </div>
-
-                  <div className="customer-review-sort">
-                    <label
-                      htmlFor="customer-review-sort-select"
-                      className="customer-review-sort-label"
-                    >
-                      <ArrowUpDown className="customer-review-sort-icon" aria-hidden="true" />
-                      <span>{copy.sortBy}</span>
-                    </label>
-                    <div className="customer-review-sort-select-wrapper">
-                      <select
-                        id="customer-review-sort-select"
-                        className="customer-review-sort-select"
-                        value={sortBy}
-                        onChange={(event) => setSortBy(event.target.value as SortOption)}
+                      <button
+                        type="button"
+                        className={`customer-review-chip ${starFilter === null ? "is-active" : ""}`}
+                        onClick={() => setStarFilter(null)}
                       >
-                        <option value="newest">{copy.sortNewest}</option>
-                        <option value="highest">{copy.sortHighest}</option>
-                        <option value="lowest">{copy.sortLowest}</option>
-                      </select>
+                        <span>{copy.filterAll}</span>
+                        <span className="customer-review-chip-count">{reviews.length}</span>
+                      </button>
+                      {STAR_VALUES.slice()
+                        .reverse()
+                        .map((value) => {
+                          const count = starCounts[value] || 0;
+                          if (count === 0 && starFilter !== value) return null;
+                          return (
+                            <button
+                              key={value}
+                              type="button"
+                              className={`customer-review-chip ${starFilter === value ? "is-active" : ""}`}
+                              onClick={() => setStarFilter(starFilter === value ? null : value)}
+                            >
+                              <span className="customer-review-chip-stars">{value}★</span>
+                              <span className="customer-review-chip-count">{count}</span>
+                            </button>
+                          );
+                        })}
+                    </div>
+
+                    <div className="customer-review-sort">
+                      <label
+                        htmlFor="customer-review-sort-select"
+                        className="customer-review-sort-label"
+                      >
+                        <ArrowUpDown className="customer-review-sort-icon" aria-hidden="true" />
+                        <span>{copy.sortBy}</span>
+                      </label>
+                      <div className="customer-review-sort-select-wrapper">
+                        <select
+                          id="customer-review-sort-select"
+                          className="customer-review-sort-select"
+                          value={sortBy}
+                          onChange={(event) => setSortBy(event.target.value as SortOption)}
+                        >
+                          <option value="newest">{copy.sortNewest}</option>
+                          <option value="highest">{copy.sortHighest}</option>
+                          <option value="lowest">{copy.sortLowest}</option>
+                        </select>
+                      </div>
                     </div>
                   </div>
-                </div>
-              ) : null}
-            </div>
+                ) : null}
+              </div>
 
-            <div className="customer-review-cards-scroll" data-lenis-prevent="">
-              {loading ? <ReviewSkeleton /> : null}
-              {!loading && loadError && reviews.length === 0 ? (
-                <div className="customer-review-state" role="alert">
-                  <AlertCircle aria-hidden="true" />
-                  <p>{copy.databaseError}</p>
-                  <button type="button" onClick={() => loadInitial(true)}>
-                    <RotateCcw aria-hidden="true" /> {copy.retry}
-                  </button>
-                </div>
-              ) : null}
-              {!loading && !loadError && reviews.length === 0 ? (
-                <div className="customer-review-state customer-review-empty-state">
-                  <MessageSquareText aria-hidden="true" />
-                  <h4>{copy.emptyTitle}</h4>
-                  <p>{copy.emptyBody}</p>
-                </div>
-              ) : null}
+              <div className="customer-review-cards-scroll" data-lenis-prevent="">
+                {loading ? <ReviewSkeleton /> : null}
+                {!loading && loadError && reviews.length === 0 ? (
+                  <div className="customer-review-state" role="alert">
+                    <AlertCircle aria-hidden="true" />
+                    <p>{copy.databaseError}</p>
+                    <button type="button" onClick={() => loadInitial(true)}>
+                      <RotateCcw aria-hidden="true" /> {copy.retry}
+                    </button>
+                  </div>
+                ) : null}
+                {!loading && !loadError && reviews.length === 0 ? (
+                  <div className="customer-review-state customer-review-empty-state">
+                    <MessageSquareText aria-hidden="true" />
+                    <h4>{copy.emptyTitle}</h4>
+                    <p>{copy.emptyBody}</p>
+                  </div>
+                ) : null}
 
-              {!loading && reviews.length > 0 && sortedAndFilteredReviews.length === 0 ? (
-                <div className="customer-review-filter-empty" role="status">
-                  <p>{copy.noFilteredReviews}</p>
+                {!loading && reviews.length > 0 && sortedAndFilteredReviews.length === 0 ? (
+                  <div className="customer-review-filter-empty" role="status">
+                    <p>{copy.noFilteredReviews}</p>
+                    <button
+                      type="button"
+                      className="customer-review-reset-filter"
+                      onClick={() => setStarFilter(null)}
+                    >
+                      {copy.filterAll}
+                    </button>
+                  </div>
+                ) : null}
+
+                {sortedAndFilteredReviews.length > 0 ? (
+                  <div className="customer-review-cards">
+                    {sortedAndFilteredReviews.map((review) => (
+                      <ReviewCard
+                        key={review.id}
+                        review={review}
+                        anonymous={copy.anonymous}
+                        outOfFive={copy.outOfFive}
+                        locale={locale}
+                        copy={copy}
+                        onReplySubmitted={(reply) => {
+                          setReviews((current) =>
+                            current.map((currentReview) =>
+                              currentReview.id === reply.reviewId
+                                ? { ...currentReview, replies: [...currentReview.replies, reply] }
+                                : currentReview,
+                            ),
+                          );
+                        }}
+                      />
+                    ))}
+                  </div>
+                ) : null}
+
+                {loadError && reviews.length > 0 ? (
+                  <p className="customer-review-inline-error" role="alert">
+                    <AlertCircle aria-hidden="true" /> {copy.databaseError}
+                  </p>
+                ) : null}
+
+                {hasMore ? (
                   <button
                     type="button"
-                    className="customer-review-reset-filter"
-                    onClick={() => setStarFilter(null)}
+                    className="customer-review-load-more"
+                    disabled={loadingMore}
+                    onClick={loadMore}
                   >
-                    {copy.filterAll}
+                    {loadingMore ? (
+                      <LoaderCircle className="customer-review-spinner" aria-hidden="true" />
+                    ) : null}
+                    {loadingMore ? copy.loadingMore : copy.loadMore}
                   </button>
-                </div>
-              ) : null}
-
-              {sortedAndFilteredReviews.length > 0 ? (
-                <div className="customer-review-cards">
-                  {sortedAndFilteredReviews.map((review) => (
-                    <ReviewCard
-                      key={review.id}
-                      review={review}
-                      anonymous={copy.anonymous}
-                      outOfFive={copy.outOfFive}
-                      locale={locale}
-                      copy={copy}
-                      onReplySubmitted={(reply) => {
-                        setReviews((current) =>
-                          current.map((currentReview) =>
-                            currentReview.id === reply.reviewId
-                              ? { ...currentReview, replies: [...currentReview.replies, reply] }
-                              : currentReview,
-                          ),
-                        );
-                      }}
-                    />
-                  ))}
-                </div>
-              ) : null}
-
-              {loadError && reviews.length > 0 ? (
-                <p className="customer-review-inline-error" role="alert">
-                  <AlertCircle aria-hidden="true" /> {copy.databaseError}
-                </p>
-              ) : null}
-
-              {hasMore ? (
-                <button
-                  type="button"
-                  className="customer-review-load-more"
-                  disabled={loadingMore}
-                  onClick={loadMore}
-                >
-                  {loadingMore ? (
-                    <LoaderCircle className="customer-review-spinner" aria-hidden="true" />
-                  ) : null}
-                  {loadingMore ? copy.loadingMore : copy.loadMore}
-                </button>
-              ) : null}
-            </div>
-          </section>
+                ) : null}
+              </div>
+            </section>
+          ) : null}
         </motion.div>
       </div>
     </section>

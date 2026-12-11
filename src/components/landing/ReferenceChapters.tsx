@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from "react";
-import { Plus, X } from "lucide-react";
+import { useEffect, useRef } from "react";
+import { Plus } from "lucide-react";
+import { AuraSection, SectionHeader } from "@/components/aura/AuraSection";
 import { homepageContent } from "@/i18n/homepageContent";
 import { useLanguage } from "@/i18n/translations";
 import { BrandSymbol } from "./BrandSymbol";
@@ -162,7 +163,7 @@ function FloatingTechnologyField({ labels }: { labels: string[] }) {
   }, [labels]);
 
   return (
-    <div ref={fieldRef} className="con-ecosystem-grid">
+    <div ref={fieldRef} className="aura-eco-field" data-reveal aria-hidden="true">
       {labels.map((item, index) => (
         <span
           key={item}
@@ -173,29 +174,31 @@ function FloatingTechnologyField({ labels }: { labels: string[] }) {
           {item}
         </span>
       ))}
-      <div className="con-ecosystem-core" aria-hidden="true">
-        <BrandSymbol className="con-ecosystem-logo" imageClassName="con-ecosystem-logo-image" />
+      <div className="aura-eco-core" aria-hidden="true">
+        <span className="aura-eco-ring" />
+        <BrandSymbol className="aura-eco-logo" imageClassName="aura-eco-logo-image" />
       </div>
     </div>
   );
 }
 
+const TECHNOLOGIES = [
+  "React",
+  "TypeScript",
+  "Python",
+  "FastAPI",
+  "PyTorch",
+  "OpenCV",
+  "Supabase",
+  "APIs",
+  "RAG",
+  "Kotlin",
+  "Machine Learning",
+  "Computer Vision",
+];
+
 export function EcosystemChapter() {
-  const { language, dir } = useLanguage();
-  const labels = [
-    "React",
-    "TypeScript",
-    "Python",
-    "FastAPI",
-    "PyTorch",
-    "OpenCV",
-    "Supabase",
-    "APIs",
-    "RAG",
-    "Kotlin",
-    "Machine Learning",
-    "Computer Vision",
-  ];
+  const { language } = useLanguage();
   const heading =
     language === "ar"
       ? "المنظومة التقنية"
@@ -204,24 +207,28 @@ export function EcosystemChapter() {
         : "Technology ecosystem";
   const body =
     language === "ar"
-      ? "تقنيات مستخدمة في مشاريعنا ومنصاتنا الفعلية."
+      ? "تقنيات نستخدمها في مشاريعنا ومنصاتنا الفعلية."
       : language === "es"
         ? "Tecnologías presentes en nuestros proyectos y plataformas reales."
-        : "Technologies used across our real projects and platforms.";
+        : "Technologies we use across our real projects and platforms.";
+  const eyebrow =
+    language === "ar" ? "كيف نبني" : language === "es" ? "Cómo construimos" : "How we build";
   return (
-    <section className="con-ecosystem con-section" dir={dir}>
-      <div className="con-section-head">
-        <span className="con-section-label">NEXTAURA AI</span>
-        <h2>{heading}</h2>
-      </div>
-      <FloatingTechnologyField labels={labels} />
-      <p>{body}</p>
-    </section>
+    <AuraSection className="aura-ecosystem" labelledBy="ecosystem-title" stars={1}>
+      <SectionHeader id="ecosystem-title" eyebrow={eyebrow} title={heading} body={body} />
+      <FloatingTechnologyField labels={TECHNOLOGIES} />
+      {/* Screen readers get the list once, plainly. */}
+      <ul className="sr-only">
+        {TECHNOLOGIES.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+    </AuraSection>
   );
 }
 
 export function FaqChapter() {
-  const { language, dir } = useLanguage();
+  const { language } = useLanguage();
   const content = homepageContent[language];
   const questions =
     language === "ar"
@@ -250,42 +257,33 @@ export function FaqChapter() {
     content.services.items[1].description,
     content.process.steps[3].description,
   ];
-  const [active, setActive] = useState<number | null>(0);
+  const title =
+    language === "ar"
+      ? "الأسئلة الشائعة"
+      : language === "es"
+        ? "Preguntas frecuentes"
+        : "Common questions";
   return (
-    <section className="con-faq con-section" dir={dir}>
-      <div className="con-section-head">
-        <span className="con-section-label">FAQ</span>
-        <h2>
-          {language === "ar"
-            ? "الأسئلة الشائعة"
-            : language === "es"
-              ? "Preguntas frecuentes"
-              : "Common questions"}
-        </h2>
-      </div>
-      <div className="con-faq-list">
+    <AuraSection id="faq" className="aura-faq" labelledBy="faq-title" stars={0.5}>
+      <SectionHeader id="faq-title" eyebrow="FAQ" title={title} />
+      <div className="aura-faq-list" data-reveal-stagger>
         {questions.map((question, index) => (
-          <article className={`con-faq-item ${active === index ? "is-open" : ""}`} key={question}>
-            <button
-              type="button"
-              onClick={() => setActive(active === index ? null : index)}
-              aria-expanded={active === index}
-              aria-controls={`faq-answer-${index}`}
-            >
-              <span className="con-faq-number">{index + 1}</span>
-              <span>{question}</span>
-              <span className="con-faq-toggle">
-                {active === index ? <X size={19} /> : <Plus size={19} />}
+          <details className="aura-faq-item" key={question} open={index === 0}>
+            <summary>
+              <span className="aura-faq-number" aria-hidden="true">
+                0{index + 1}
               </span>
-            </button>
-            <div id={`faq-answer-${index}`} className="con-faq-answer">
-              <div>
-                <p>{answers[index]}</p>
-              </div>
+              <span className="aura-faq-question">{question}</span>
+              <span className="aura-faq-toggle" aria-hidden="true">
+                <Plus />
+              </span>
+            </summary>
+            <div className="aura-faq-answer">
+              <p>{answers[index]}</p>
             </div>
-          </article>
+          </details>
         ))}
       </div>
-    </section>
+    </AuraSection>
   );
 }
