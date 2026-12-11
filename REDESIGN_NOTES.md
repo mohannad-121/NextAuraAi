@@ -37,11 +37,11 @@ Display tracking `-0.025em`, body measure `65ch`, body line-height 1.6.
 | `--color-ink` | `#1B1A17` | text on paper, dark band background | 15.2:1 on paper |
 | `--color-ink-soft` | `#55524A` | secondary text | 6.8:1 on paper |
 | `--color-line` | `#CFC7B6` | hairlines | decorative |
-| `--color-accent` | `#A63A0E` (burnt clay) | links, one CTA, focus ring — sparingly | 5.7:1 on paper, 5.1:1 on paper-2 |
+| `--color-clay` | `#A63A0E` (burnt clay) | links, one CTA, focus ring — sparingly | 5.7:1 on paper, 5.1:1 on paper-2 |
 | `--color-on-ink` | `#EFEADF` (warm off-white) | text on the dark band | 14.5:1 on ink |
-| `--color-accent-on-ink` | `#F08A5D` | accent on the dark band | 7.0:1 on ink |
+| `--color-clay-on-ink` | `#F08A5D` | accent on the dark band | 7.0:1 on ink |
 
-(Ratios computed with the WCAG 2.x formula; re-checked in the after-audit.)
+(Ratios computed with the WCAG 2.x formula. The brand accent is named `--color-clay` because shadcn already uses `--color-accent` for hover surfaces.)
 
 ---
 
@@ -106,11 +106,83 @@ Display tracking `-0.025em`, body measure `65ch`, body line-height 1.6.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 37 | 96 | 100 | 100 | 4.9 s | 3,200 ms | 0.025 | 3.2 MB |
 
-Screenshots: `docs/redesign/before-*.png` (full page at 375/768/1280/1440, per-section at
+Screenshots: `docs/redesign/before-*.jpg` (full page at 375/768/1280/1440, per-section at
 375 and 1440).
 
 ---
 
+## What changed (after)
+
+### Decisions made along the way
+
+- **Kept the brand mark, recoloured it.** The gradient "N/A" mark is rendered flat in ink (and
+  off-white on dark), next to a "NextAura" wordmark set in Fraunces. Replacing the logo is the
+  founders' call, not a redesign side effect.
+- **Founder pages and /start-project use the ink palette** (`.theme-ink`) rather than paper:
+  their CSS was written for a dark surface and a colour remap kept every contrast relationship
+  intact without touching the request flow's behaviour. They share the new header and footer.
+- **Old colours were remapped, not hand-repainted**, in the legacy CSS (founder, chatbot,
+  project builder, reviews): near-black/near-white (incl. the old navies) → warm neutrals of the
+  same lightness; cyan/blue/violet/pink → clay; red/amber/green kept (error, warning, success,
+  WhatsApp).
+- **Reviews**: below 3 approved reviews the section shows only "Worked with us? Write a review"
+  — hiding the form entirely would have made it impossible to ever reach 3.
+- **Visitor counter kept** (same `register_site_visitor` RPC), shown as one line in the footer
+  colophon, so the stats don't silently stop.
+- **Prices come from `PACKAGE_PRICING_JOD`** (the estimator) — see the chatbot mismatch below.
+- **Motion**: framer-motion is the only animation library left (Nav panel removed; used by the
+  chatbot and project modal). The modal's single gsap stagger became a native Web Animations
+  call. No scroll-triggered reveals remain; hover/disclosure transitions are ≤ 0.25 s and the
+  global reduced-motion rule neutralises them.
+- **Real artefacts**: every project image is a screenshot of the live site, taken on
+  11 Dec 2026 (desktop 1440×900; Let's Bake also on a 390px phone). The old `saudi.png`
+  (stock-style skyline) and the FIT logo card are gone.
+
+### Numbers
+
+| | Before | After |
+| --- | --- | --- |
+| CSS lines (all stylesheets) | 16,044 | ~6,250 |
+| `public/` | ~234 MB | 2 MB |
+| Animation/3D deps | gsap, animejs, framer-motion, lenis, three | framer-motion |
+| Font requests | Google Fonts, 5 families | self-hosted, 3 families, subset by `unicode-range` |
+| Landing components | 52 files | 7 homepage + 4 shared |
+
+Lighthouse (mobile, production build served locally with `vite preview` — no compression or
+CDN caching, so Vercel should score at least this):
+
+| Perf | A11y | Best practices | SEO | LCP | TBT | CLS |
+| --- | --- | --- | --- | --- | --- | --- |
+| 95–96 | 100 | 96* | 100 | 2.7 s | 0 ms | 0 |
+
+\* the only failing audit locally is the 404 for `/_vercel/insights/script.js`, which exists
+on Vercel. Final scores on the preview deployment are in the PR.
+
+Checks at 375/768/1280/1440: no horizontal scroll, one `h1`, no page errors, keyboard focus
+visible on every interactive element (2px clay outline), tap targets ≥ 44px tall (a couple of
+one-word footer links are 44px tall and narrower — they now have a 44px min-width too).
+
+### Follow-ups (not in this PR)
+
+- Founder pages: tech tags under each project render as tall empty pills (pre-existing).
+- `src/data/siteKnowledge.ts` (the chatbot's knowledge) quotes 150–350 / 400–700 / 800–1,500 JOD,
+  but the estimator (`PACKAGE_PRICING_JOD`) uses 100–300 / 400–650 / 700–1,400 (normal delivery).
+  The homepage follows the estimator. Pick one and update the other.
+- `customer-reviews.css` (1,254 lines) and `project-request.css` (2,685 lines) were recoloured
+  and pruned of nothing — they are fully used — but could be rewritten against the tokens.
+
 ## Content TODOs (need real input — never invented)
 
-Tracked as `[TODO: …]` in the code; collected here as they're added.
+Shown on the page as dashed `[TODO: …]` marks (in all three languages) until replaced.
+Edit them in `src/i18n/siteCopy.ts`.
+
+- [ ] **Let's Bake — the problem**: how Thimar Al-Rabie sold before the site (WhatsApp,
+      Instagram, distributors?) and what wasn't working.
+- [ ] **Let's Bake — stack**: confirm framework, database, CMS (we only know it's on Vercel).
+- [ ] **Let's Bake — outcome**: a real number (wholesale requests/month since launch, time
+      from brief to launch, …).
+- [ ] **FAQ "What happens after launch?"**: support terms — free bug-fix period, monthly
+      maintenance price, who owns the hosting accounts.
+- [ ] **Founder Arabic names**: the Arabic copy uses first names only (مهند، مؤيد) because the
+      repo has no Arabic spelling of the surnames.
+- [ ] **Reviews**: none needed — the section turns itself on at 3 approved reviews.
