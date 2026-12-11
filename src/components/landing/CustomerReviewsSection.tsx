@@ -711,7 +711,7 @@ export function CustomerReviewsSection() {
               ) : null}
             </div>
 
-            <div className="customer-review-cards-scroll">
+            <div className="customer-review-cards-scroll" data-lenis-prevent="">
               {loading ? <ReviewSkeleton /> : null}
               {!loading && loadError && reviews.length === 0 ? (
                 <div className="customer-review-state" role="alert">

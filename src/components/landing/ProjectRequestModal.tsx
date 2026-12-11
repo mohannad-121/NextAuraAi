@@ -575,6 +575,7 @@ export function ProjectRequestModal({
             dir={dir}
             role={isPage ? undefined : "dialog"}
             aria-modal={isPage ? undefined : "true"}
+            data-lenis-prevent={isPage ? undefined : ""}
             aria-labelledby="project-builder-title"
             className="nxa-project-shell"
             initial={isPage || reduceMotion ? false : { opacity: 0, y: 16 }}
