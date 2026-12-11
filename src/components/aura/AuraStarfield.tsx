@@ -34,7 +34,8 @@ export function AuraStarfield({ density = 1.1, className = "" }: AuraStarfieldPr
       const { width, height } = root.getBoundingClientRect();
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * 1.2 * dpr);
-      const ctx = canvas.getContext("2d");
+      // Drawn once, so a CPU-backed canvas is cheaper than spinning up a GPU one.
+      const ctx = canvas.getContext("2d", { willReadFrequently: true });
       if (!ctx) return;
       ctx.scale(dpr, dpr);
       const rand = seeded(seed);
@@ -60,7 +61,15 @@ export function AuraStarfield({ density = 1.1, className = "" }: AuraStarfieldPr
     };
 
     return whenNear(root, () => {
-      render();
+      // Paint the stars when the browser is idle, after the first frame is out.
+      const paint = () => {
+        render();
+        root.dataset.ready = "true";
+      };
+      const idle =
+        typeof window.requestIdleCallback === "function"
+          ? window.requestIdleCallback(paint, { timeout: 2000 })
+          : window.setTimeout(paint, 600);
       let resizeTimer = 0;
       const observer = new ResizeObserver(() => {
         window.clearTimeout(resizeTimer);
@@ -85,6 +94,8 @@ export function AuraStarfield({ density = 1.1, className = "" }: AuraStarfieldPr
       }
 
       return () => {
+        if (typeof window.cancelIdleCallback === "function") window.cancelIdleCallback(idle);
+        else window.clearTimeout(idle);
         observer.disconnect();
         window.clearTimeout(resizeTimer);
         cleanupMotion();

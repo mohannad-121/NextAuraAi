@@ -1,14 +1,14 @@
 import { useEffect, type ReactNode } from "react";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
-import { ensureGsap, prefersReducedMotion } from "@/lib/motion";
+import { ensureGsap, prefersReducedMotion, scheduleRefresh } from "@/lib/motion";
 
 interface NextAuraWorldProps {
   children: ReactNode;
 }
 
-/** Height of the floating nav plus breathing room, used when jumping to anchors. */
-const NAV_OFFSET = -96;
+/** Distance kept between the viewport top and an anchor target (clears the fixed nav). Matches scroll-margin-top in aura-sections.css, which Lenis also reads. */
+const NAV_CLEARANCE = 96;
 
 export function NextAuraWorld({ children }: NextAuraWorldProps) {
   useEffect(() => {
@@ -17,7 +17,6 @@ export function NextAuraWorld({ children }: NextAuraWorldProps) {
 
     const lenis = new Lenis({
       autoRaf: false,
-      anchors: { offset: NAV_OFFSET },
       lerp: reduced ? 1 : 0.09,
       smoothWheel: !reduced,
       wheelMultiplier: 0.9,
@@ -33,16 +32,52 @@ export function NextAuraWorld({ children }: NextAuraWorldProps) {
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
 
-    const restoreHash = () => {
-      if (window.location.hash)
-        lenis.scrollTo(window.location.hash, { offset: NAV_OFFSET, immediate: true });
+    // Sections below the fold use content-visibility: auto, so their height is
+    // an estimate until they render. Scroll to the anchor, then re-aim once the
+    // sections on the way have rendered and the real position is known.
+    const goTo = (hash: string, immediate = false, attempts = 2) => {
+      const target =
+        hash.length > 1 ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
+      if (!target) return;
+      lenis.scrollTo(target, {
+        offset: 0,
+        immediate,
+        duration: immediate ? undefined : 1.1,
+        onComplete: () => {
+          requestAnimationFrame(() => {
+            const off = target.getBoundingClientRect().top - NAV_CLEARANCE;
+            if (attempts > 0 && Math.abs(off) > 6) goTo(hash, true, attempts - 1);
+          });
+        },
+      });
     };
+    const onClick = (event: MouseEvent) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey) return;
+      const link = (event.target as Element | null)?.closest?.("a[href*='#']");
+      if (!(link instanceof HTMLAnchorElement)) return;
+      const url = new URL(link.href, window.location.href);
+      if (url.pathname !== window.location.pathname || !url.hash) return;
+      if (!document.getElementById(decodeURIComponent(url.hash.slice(1)))) return;
+      event.preventDefault();
+      window.history.pushState(null, "", url.hash);
+      goTo(url.hash, reduced);
+    };
+    const restoreHash = () => {
+      if (window.location.hash) goTo(window.location.hash, true);
+    };
+    document.addEventListener("click", onClick);
     window.addEventListener("popstate", restoreHash);
-    // Late-mounting sections (chatbot, reviews) change the page height.
-    const refresh = window.setTimeout(() => ScrollTrigger.refresh(), 1200);
+    const initialHash = window.setTimeout(restoreHash, 300);
+
+    // Sections rendering in (content-visibility) and late-mounting parts
+    // (chatbot, reviews) change the page height: keep triggers in step.
+    const resize = new ResizeObserver(() => scheduleRefresh());
+    resize.observe(document.body);
 
     return () => {
-      window.clearTimeout(refresh);
+      window.clearTimeout(initialHash);
+      resize.disconnect();
+      document.removeEventListener("click", onClick);
       window.removeEventListener("popstate", restoreHash);
       gsap.ticker.remove(tick);
       lenis.destroy();

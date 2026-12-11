@@ -1707,3 +1707,20 @@ html.aura-menu-open {
     --lift: 0px;
   }
 }
+
+/* ------------------------------------------------------------ performance */
+/* Skip style, layout and paint for sections far off-screen until they come
+   close. Sections already clip their overflow, so paint containment changes
+   nothing visually; `auto` makes the browser remember each real height. */
+.aura-world .aura-section,
+.aura-world .aura-reviews,
+.aura-world .aura-team {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1000px;
+}
+
+/* One anchor offset for Lenis, native hash jumps and deep links: clears the fixed nav. */
+.aura-world [id],
+.con-anchor {
+  scroll-margin-top: 96px;
+}
