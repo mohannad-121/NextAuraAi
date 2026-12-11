@@ -9,7 +9,6 @@ import {
   useState,
 } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { gsap } from "gsap";
 import {
   AlertTriangle,
   ArrowLeft,
@@ -159,22 +158,26 @@ export function ProjectRequestModal({
   useLayoutEffect(() => {
     if (reduceMotion || !formSurfaceRef.current || submission) return;
 
-    const context = gsap.context(() => {
-      gsap.fromTo(
-        ".nxa-project-step-animate",
-        { autoAlpha: 0, y: 14 },
+    // Native Web Animations API: same 14px rise + fade, 60ms stagger, no library.
+    const targets = formSurfaceRef.current.querySelectorAll<HTMLElement>(
+      ".nxa-project-step-animate",
+    );
+    const animations = Array.from(targets, (element, index) =>
+      element.animate(
+        [
+          { opacity: 0, transform: "translateY(14px)" },
+          { opacity: 1, transform: "none" },
+        ],
         {
-          autoAlpha: 1,
-          y: 0,
-          duration: 0.42,
-          ease: "power2.out",
-          stagger: 0.06,
-          clearProps: "transform,opacity,visibility",
+          duration: 420,
+          delay: index * 60,
+          easing: "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+          fill: "backwards",
         },
-      );
-    }, formSurfaceRef);
+      ),
+    );
 
-    return () => context.revert();
+    return () => animations.forEach((animation) => animation.cancel());
   }, [reduceMotion, step, submission]);
 
   useEffect(() => {

@@ -6,9 +6,9 @@ import {
   useRouter,
   HeadContent,
   Scripts,
+  type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { lazy, type ReactNode, Suspense, useEffect, useState } from "react";
-import { SpaceAmbientAudio } from "@/components/landing/SpaceAmbientAudio";
 import { LanguageProvider } from "@/i18n/translations";
 
 import appCss from "../styles.css?url";
@@ -39,7 +39,7 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
 
@@ -98,7 +98,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:type", content: "website" },
       { property: "og:image", content: "/images/cinematic/nextaura-ai-hero.webp" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "theme-color", content: "#030817" },
+      { name: "theme-color", content: "#F3EFE6" },
     ],
     links: [
       {
@@ -123,12 +123,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: "/apple-touch-icon.png?v=3",
       },
       { rel: "manifest", href: "/site.webmanifest" },
-      {
-        rel: "preload",
-        href: "/images/cinematic/hero-robot-poster.webp",
-        as: "image",
-        type: "image/webp",
-      },
     ],
   }),
   shellComponent: RootShell,
@@ -193,7 +187,6 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <LanguageProvider>
-        <SpaceAmbientAudio />
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
         <Outlet />
         {analyticsReady ? (
